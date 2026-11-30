@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:46:47.611Z",
+  "generated_at": "2026-11-30T12:57:14.261Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T12:46:47.548Z",
+      "updated": "2026-11-30T12:57:14.199Z",
       "work_orders": [
         {
           "id": "F0",
@@ -508,10 +508,77 @@
         {
           "id": "W06",
           "title": "Budgetar för modeller, texturer och prestanda mot lägsta dator",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T12:46:47.480Z",
-          "after": "STD-01"
+          "done": "2026-11-30T12:57:14.073Z",
+          "after": "STD-01",
+          "result": "Förslag klart: budgetar för bildruta, modeller och områden på lägsta dator. Väntar på ditt godkännande"
+        },
+        {
+          "id": "Q-18",
+          "title": "Ditt val: budgetförslaget, lägsta datorns processor och hur tidsgränser bedöms",
+          "status": "owner",
+          "role": "project-manager",
+          "started": "2026-11-30T12:57:14.133Z",
+          "after": "W06",
+          "decision": {
+            "summary": "Ett förslag till budgetar finns nu: vad en bildruta, en modell och ett område får kosta på en dator med RTX 2070. Alla tal för den datorn är uträknade från utvecklingsdatorn, inget är mätt. Utvecklingsdatorn är ungefär dubbelt så snabb, inte mycket snabbare som tidigare antogs.",
+            "questions": [
+              {
+                "id": "budget-godkann",
+                "text": "Godkänner du budgetförslaget som utgångspunkt?",
+                "note": "Hjälten får 15 000 trianglar och en textur på 1024 gånger 1024. En strid i bild får högst 500 000 trianglar. Dagens spel använder ungefär en tiondel av bildrutans tid, resten är till för grafik som kommer.",
+                "options": [
+                  {
+                    "label": "A: godkänn som utgångspunkt",
+                    "text": "Talen gäller tills en mätning på en riktig dator eller den första riktiga modellen visar något annat. Då ändras de och du får se ändringen.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: vänta med godkännandet",
+                    "text": "Förslaget ligger kvar som utkast tills det finns en mätning på en dator med RTX 2070. Steg 1.8 kan inte planeras i detalj innan dess."
+                  }
+                ]
+              },
+              {
+                "id": "budget-golvdator",
+                "text": "Vilken processor ska den lägsta datorn ha, och finns en sådan dator att mäta på?",
+                "note": "Du har sagt RTX 2070 men ingen processor. Uträkningen kan slå fel med en fjärdedel åt båda håll, så utan en riktig mätning är gränserna osäkra.",
+                "options": [
+                  {
+                    "label": "A: sexkärnig från 2018 och en riktig dator",
+                    "text": "Lägsta processor blir en sexkärnig från 2018 till 2019 med 16 GB minne. En begagnad eller lånad dator med RTX 2070 ordnas före steg 1.8 så att det går att mäta på riktigt.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: sexkärnig, mät bara här",
+                    "text": "Samma processor antas, men ingen riktig dator ordnas. Prestandan på lägsta dator förblir uträknad och kan visa sig fel först hos spelare."
+                  },
+                  {
+                    "label": "C: jag anger en annan processor",
+                    "text": "Du skriver vilken processor och hur mycket minne som ska gälla, och budgetarna räknas om efter det."
+                  }
+                ]
+              },
+              {
+                "id": "budget-klockgranser",
+                "text": "Hur ska kodens tidsgränser bedömas i kontrollen?",
+                "note": "Fem gränser mäts i dag som värsta tid på utvecklingsdatorn. De faller ibland utan fel i koden och skulle inte hålla på lägsta dator enligt uträkningen.",
+                "options": [
+                  {
+                    "label": "A: räkna arbete i stället för tid",
+                    "text": "Kontrollen fäller på antal sökningar och sökta rutor, som är samma på alla datorer. Tiderna skrivs ut och jämförs med lägsta datorns budget, men fäller inte ensamma.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: som i dag",
+                    "text": "Värsta uppmätta tid på utvecklingsdatorn fortsätter att fälla. Kontrollen faller då och då utan att något är fel, och säger inget om lägsta dator."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "ADD-6",
