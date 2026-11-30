@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:36:03.157Z",
+  "generated_at": "2026-11-30T21:43:09.098Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T21:36:03.089Z",
+      "updated": "2026-11-30T21:43:09.028Z",
       "work_orders": [
         {
           "id": "F0",
@@ -568,10 +568,61 @@
         {
           "id": "W06b",
           "title": "Budgetarna skrivs om efter dina svar: hjälte 5 000 trianglar, zoom 130",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T21:36:03.015Z",
-          "after": "TRI-01"
+          "done": "2026-11-30T21:43:08.895Z",
+          "after": "TRI-01",
+          "result": "Klart: strid 226 000 trianglar, folkmassa på 20 hjältar 306 000, mot taket 500 000"
+        },
+        {
+          "id": "Q-20",
+          "title": "Ditt val: godkänn budgetdokumentet och miljöns skärpa",
+          "status": "owner",
+          "role": "project-manager",
+          "started": "2026-11-30T21:43:08.960Z",
+          "after": "W06b",
+          "decision": {
+            "summary": "Budgetdokumentet är omskrivet efter dina svar: hjälten får högst 5 000 trianglar med rustning och vapen, och närmaste zoom är 130. Övriga modeller är föreslagna i proportion till hjälten. En strid blir 226 000 trianglar och en folkmassa på 20 hjältar 306 000, mot taket 500 000.",
+            "questions": [
+              {
+                "id": "budget-helhet",
+                "text": "Godkänner du budgetdokumentet som helhet?",
+                "note": "Förslag som inte är dina beslut: annan människofigur 3 500 trianglar, varg-stor varelse 2 000, boss 8 500, rustningsdel 170 till 500. Hjältens textur blir 512 gånger 512. Alla tal för lägsta datorn är uträknade, inget är mätt.",
+                "options": [
+                  {
+                    "label": "A: godkänn",
+                    "text": "Talen gäller som utgångspunkt och rättas när den första riktiga modellen eller en mätning visar något annat. Du får se varje ändring.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: godkänn med ändringar",
+                    "text": "Du säger vilka tal som ska ändras, till exempel varelser eller boss, och resten gäller."
+                  },
+                  {
+                    "label": "C: inte än",
+                    "text": "Dokumentet ligger kvar som utkast. Steg 1.8 kan inte planeras i detalj innan det är godkänt."
+                  }
+                ]
+              },
+              {
+                "id": "budget-miljo-skarpa",
+                "text": "Hur skarpa ska miljöns texturer vara i närmaste zoom?",
+                "note": "Figurerna får full skärpa i zoom 130. Frågan gäller mark, hus och föremål.",
+                "options": [
+                  {
+                    "label": "A: som planerat",
+                    "text": "Miljön blir något mjukare än figurerna i närmaste zoom. Minnet för miljötexturer ligger kvar på cirka 67 MB.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: lika skarp som figurerna",
+                    "text": "Miljön blir lika skarp som figurerna i närmaste zoom. Minnet för miljötexturer växer till cirka 177 MB."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
