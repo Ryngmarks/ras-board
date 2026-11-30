@@ -203,6 +203,21 @@ tbody tr:hover td{background:var(--sub)}
   .det{position:static}
 }
 
+.note{display:none}
+.hero{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:4px;padding:18px 20px}
+.hero h3{font-size:22px;font-weight:600;margin-top:6px;text-wrap:balance}
+.hero .btn{height:40px;padding:0 22px;font-size:15px}
+.hero.wait{border-left-color:#C19C00;background:var(--wait-bg)} .hero.ok{border-left-color:var(--ok)} .hero.err{border-left-color:var(--err)}
+.stage{align-items:flex-start;padding:14px;border-top:0;gap:4px}
+.stage .sn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--neu-bg);color:var(--muted)}
+.stage .ss{font-size:12.5px;color:var(--muted);min-height:18px}
+.stage.done .sn{background:var(--ok);color:#fff}
+.stage.cur{background:var(--brand-bg)} .stage.cur .sn{background:var(--brand);color:#fff} .stage.cur .ss{color:var(--brand-d);font-weight:600}
+.stage.hold{background:var(--wait-bg)} .stage.hold .sn{background:#C19C00;color:#fff} .stage.hold .ss{color:var(--wait);font-weight:600}
+.more summary{padding:10px 16px;cursor:pointer;color:var(--brand-d);font-weight:600}
+.suite{flex-wrap:wrap;row-gap:0}
+.suite .chip{cursor:help}
+
 /* roadmap */
 body.rm .note,body.rm .rail,body.rm .cmd{display:none}
 body.rm .shell{grid-template-columns:minmax(0,1fr)}
@@ -257,7 +272,7 @@ body.rm .content{max-width:1120px;margin:0 auto;padding-block:28px 40px;gap:28px
 
 <div class="suite">
   <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <b>Sales AI</b><span class="app">AI Benja</span><span class="chip">Koncept</span>
+  <b>Sales AI</b><span class="app">AI Benja</span><span class="chip" title="Inte en officiell Microsoft-produkt. Kund, dokument, priser och alla kopplingar är simulerade.">Simulerad demo</span>
   <span class="me" title="Du agerar säljare, tekniker och godkännare i demon">DU</span>
 </div>
 <div class="note">Konceptdemo för intern utvärdering. Det här är inte en officiell Microsoft-produkt. Kund, dokument, priser och alla kopplingar till Outlook, SharePoint, Power Automate och Teams är simulerade – inget skickas eller sparas någonstans.</div>
@@ -324,9 +339,9 @@ const STAGES=[
  {id:'teknik',n:'Teknik',t:'Matchning och granskning',ms:[['excel'],['appr']]},
  {id:'kommersiellt',n:'Kommersiellt',t:'Pris, ledtid och risk',ms:[['excel'],['appr']]},
  {id:'offert',n:'Offert',t:'Utkast och godkännande',ms:[['word'],['appr']]}];
-const NAV=[['roadmap','‹ Roadmap','cond','R'],['grp','Demo'],['oversikt','Översikt','pa','≡'],['outlook','Outlook','outlook'],['sharepoint','SharePoint','sp'],['flode','Flöde','pa'],
- ['grp','Affärssteg'],['krav','Kravanalys','ai','1'],['teknik','Teknik','ai','2'],['kommersiellt','Kommersiellt','ai','3'],['offert','Offert','ai','4'],
- ['grp','Om lösningen'],['inforande','Införande','cond','i']];
+const NAV=[['roadmap','‹ Roadmap','cond','R'],['oversikt','Översikt','pa','≡'],
+ ['grp','Stegen'],['outlook','Outlook','ai','1'],['sharepoint','SharePoint','ai','2'],['krav','Kravanalys','ai','3'],['teknik','Teknik','ai','4'],['kommersiellt','Kommersiellt','ai','5'],['offert','Offert','ai','6'],
+ ['grp','Mer'],['flode','Flöde i detalj','cond','F'],['inforande','Införande','cond','i']];
 const FOLD=['01_Original Documents','02_Requirements','03_Engineering','04_Commercial','05_Quotation','06_Approvals'];
 const FILES=[['Technical Specification.pdf','B','ts'],['Requirements.xlsx','A','rx'],['Drawings.pdf','A','dr'],['Customer Standard.pdf','C','cs']];
 const SRC={
@@ -360,7 +375,7 @@ const PRES=[
 ];
 
 let S,timer=null;
-function fresh(){return {ip:0,wait:null,auto:false,stopped:false,view:'roadmap',folder:null,pv:null,sel:null,pres:true,ps:0,mode:'',
+function fresh(){return {ip:0,wait:null,auto:false,stopped:false,view:'roadmap',folder:null,pv:null,sel:null,pres:false,ps:0,mode:'',
   clar:null,dev:null,miss:null,t:0,at:{},log:[],teams:[],dec:[],rev:{eng:0,com:0,q:0}}}
 const done=id=>S.ip>IX[id];
 const now=()=>{const m=9*60+12+S.t;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
@@ -516,7 +531,7 @@ function preview(key){const [k,arg]=key.split(':');let title='',body='';
 
 /* ---------- views ---------- */
 const vh=(t,p,meta)=>`<div class="vh"><h2>${t}</h2><p>${p}</p>${meta?`<div class="meta">${meta}</div>`:''}</div>`;
-const by=(agents,ms)=>`<span>Utförs av <b>${agents}</b></span><span>Microsoft-komponent: <b>${ms}</b></span><span>${pill('','Simulerat i demon')}</span>`;
+const by=(agents,ms)=>`<span>Utförs av <b>${agents}</b></span><span>Microsoft-komponent: <b>${ms}</b></span>`;
 const opt=(act,v,on,title,sub)=>`<button class="opt" data-act="${act}" data-v="${v}" aria-pressed="${on}"><i></i><span>${title}<small>${sub}</small></span></button>`;
 const apprHead=(t,role)=>`<div class="ah">${tile('appr')}<b>${t}</b>${pill('wait','Väntar på dig')}<small style="margin-left:auto;color:var(--muted)">Du agerar ${role} i demon</small></div>`;
 const notYet=t=>`<div class="panel"><div class="empty">${t}</div></div>`;
@@ -542,22 +557,21 @@ roadmap(){const P=[
   <div class="fnpl"><b>PL – Projektledare</b><span>Ska hålla ihop förfrågan från start till mål: starta rätt funktion i rätt ordning och stanna när en person ska besluta. Kvar att bygga. I dag startas varje steg manuellt.</span></div>
   <div class="fns">${F.map(f=>`<div class="fn ${f[3]?'':'todo'}"><span class="c">${f[0]}</span><h3>${f[1]}</h3>${pill(f[4],f[5])}<dl><div><dt>Ska göra</dt><dd class="n">${f[2]}</dd></div><div><dt>Fungerar i dag</dt><dd>${f[3]||'Inte påbörjat'}</dd></div></dl></div>`).join('')}</div></div>
  <div class="panel"><div class="ph">Vad det ger Sälj när hela flödet är på plats</div><div class="pb" style="font-size:15.5px"><ul class="blist" style="gap:8px"><li><b>Mindre administration</b> per förfrågan. Dokument sorteras och krav sammanställs åt säljaren.</li><li><b>Risker syns före offert.</b> Tekniska avvikelser och för långa ledtider flaggas tidigt.</li><li><b>Varje beslut går att spåra</b> till vem som godkände och till kundens egna dokument.</li></ul></div></div>
- <div class="rmcta"><button class="btn pri" data-act="view" data-v="oversikt">Visa demon av målbilden</button><span>Demon är simulerad och visar hur hela flödet är tänkt. Stegen märkta Kvar har ingen tidplan ännu.</span></div>`},
+ <div class="rmcta"><button class="btn pri" data-act="view" data-v="oversikt">Visa demon av målbilden</button><span>Demon är simulerad och inte en Microsoft-produkt. Den visar hur hela flödet är tänkt. Stegen märkta Kvar har ingen tidplan ännu.</span></div>`},
 
-oversikt(){const st=status(),ms=missing(),rk=risks(),n=ms.length+rk.length,pct=Math.round(S.ip/FLOW.length*100);
- return vh('Processöversikt','En kundförfrågan tas emot, lagras, analyseras, granskas och blir en offert i verktyg som organisationen redan använder.')+`
- <div class="facts"><div><span>Kund</span><b>Example Customer AB</b></div><div><span>RFQ-nummer</span><b>${S.ip>1?'RFQ-12345':'Tilldelas vid start'}</b></div>
-  <div><span>Projektstatus</span>${pill(st[0],st[1])}</div><div><span>Ansvarig just nu</span><b>${owner()}</b></div><div><span>Nästa åtgärd</span><b>${nextAction()}</b></div>
-  <div><span>Öppna frågor och risker</span><b>${n}</b></div></div>
- <div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px"><span>Förfrågans väg genom processen</span><span>${pct} % av flödet klart</span></div><div class="prog"><i style="width:${pct}%"></i></div></div>
- <div class="stages">${STAGES.map((s,i)=>{const x=stageState(s.id);return `<button class="stage ${x}" data-act="view" data-v="${s.id}"><span class="n">Steg ${i+1}</span><b>${s.n}</b><span>${s.t}</span>
-  <span class="ms">${s.ms.map(m=>`<span>${tile(m[0])}${CON[m[0]].n}</span>`).join('')}</span>${pill(x==='done'?'ok':x==='hold'?'wait':x==='cur'?'info':'',x==='done'?'Klar':x==='hold'?'Väntar på person':x==='cur'?'Pågår':'Ej påbörjad')}</button>`}).join('')}</div>
- <div class="bar-info">${tile('sp')}<span><b>SharePoint är projektets dokumentarkiv.</b> PL – Project Manager styr ordningen och håller status. Varje agent läser godkänt underlag från projektmappen och sparar sitt resultat där.</span></div>
- <div class="two">
-  <div class="panel"><div class="ph">Öppna frågor och risker<small>${n} st</small></div>${n?`<ul class="list">${ms.map(m=>`<li>${pill('','Information saknas')}<span>${m}</span></li>`).join('')}${rk.map(m=>`<li>${pill('err','Risk')}<span>${m}</span></li>`).join('')}</ul>`:'<div class="empty">Inga öppna frågor.</div>'}</div>
-  <div class="panel"><div class="ph">${tile('teams')}Meddelanden i Teams<small>simulerade</small></div>${S.teams.length?`<ul class="list">${S.teams.map(m=>`<li><time>${m[0]}</time><span><b>${m[1]}</b><br>${m[2]}</span></li>`).join('')}</ul>`:'<div class="empty">Inga meddelanden ännu.</div>'}</div>
- </div>
- <div class="panel"><div class="ph">Aktivitet<small>förs av PL – Project Manager</small></div>${S.log.length?`<ul class="list">${S.log.map(l=>`<li><time>${l[0]}</time><span class="who">${l[1]}</span><span>${l[2]}</span></li>`).join('')}</ul>`:'<div class="empty">Flödet har inte startat. En ny förfrågan väntar i Outlook.</div>'}</div>`},
+oversikt(){const st=status(),ms=missing(),rk=risks(),n=ms.length+rk.length,end=S.ip>=FLOW.length;
+ const hero=S.stopped?['err','Avbruten','Projektet är avbrutet','reset','Starta om']
+  :end?['ok','Klar','Offerten är godkänd och sparad i SharePoint','view','Visa offerten','offert']
+  :S.wait?['wait','Väntar på dig',{clar:'Ett krav behöver klargöras',eng:'Engineering ska granska avvikelser',com:'Sälj ska granska pris och ledtid',fin:'Offerten ska godkännas'}[S.wait],'view','Öppna',WAIT[S.wait].v]
+  :S.ip===0?['info','Ny förfrågan','En kundförfrågan har kommit in','run','Starta']
+  :S.auto?['info','Pågår',FLOW[S.ip].t,'pause','Pausa']:['info','Pausad',FLOW[S.ip].t,'run','Fortsätt'];
+ return `<div class="vh"><h2>Example Customer AB${S.ip>1?' · RFQ-12345':''}</h2></div>
+ <div class="hero ${hero[0]}"><div>${pill(hero[0],hero[1])}<h3>${hero[2]}</h3></div><button class="btn pri" data-act="${hero[3]}" ${hero[5]?`data-v="${hero[5]}"`:''}>${hero[4]}</button></div>
+ <div class="stages">${STAGES.map((s,i)=>{const x=stageState(s.id);return `<button class="stage ${x}" data-act="view" data-v="${s.id}"><span class="sn">${x==='done'?'✓':i+1}</span><b>${s.n}</b><span class="ss">${x==='done'?'Klar':x==='hold'?'Väntar på person':x==='cur'?'Pågår':''}</span></button>`}).join('')}</div>
+ ${n?`<div class="panel"><div class="ph">Att hålla koll på<small>${n} st</small></div><ul class="list">${rk.map(m=>`<li>${pill('err','Risk')}<span>${m}</span></li>`).join('')}${ms.map(m=>`<li>${pill('','Saknas')}<span>${m}</span></li>`).join('')}</ul></div>`:''}
+ ${S.log.length?`<details class="panel more"><summary>Visa aktivitet och meddelanden</summary>
+  <ul class="list">${S.log.map(l=>`<li><time>${l[0]}</time><span class="who">${l[1]}</span><span>${l[2]}</span></li>`).join('')}</ul>
+  ${S.teams.length?`<div class="ph" style="border-top:1px solid var(--line2)">Meddelanden i Teams</div><ul class="list">${S.teams.map(m=>`<li><time>${m[0]}</time><span><b>${m[1]}</b><br>${m[2]}</span></li>`).join('')}</ul>`:''}</details>`:''}`},
 
 outlook(){const st=S.ip>0;
  return vh('Outlook','Förfrågan kommer in till den delade brevlådan. Flödet kan starta automatiskt eller av en säljare.',by('Power Automate','Outlook-utlösare'))+`
@@ -676,18 +690,18 @@ function render(){
  $('rail').innerHTML=NAV.map(n=>n[0]==='grp'?`<div class="grp">${n[1]}</div>`:`<button class="nav" data-act="view" data-v="${n[0]}" aria-current="${S.view===n[0]}">${tile(n[2],n[3])}${n[1]}${wv===n[0]?'<span class="dot" title="Väntar på person"></span>':''}</button>`).join('');
  const end=S.ip>=FLOW.length,st=status(),can=!S.wait&&!S.stopped&&!end;
  $('cmd').innerHTML=`
-  ${S.auto&&can?`<button class="btn pri" data-act="pause">Pausa</button>`:`<button class="btn pri" data-act="run" ${can?'':'disabled'}>${S.ip===0?'Starta simulerad RFQ':'Fortsätt'}</button>`}
-  <button class="btn" data-act="step" ${can?'':'disabled'}>Stega</button>
-  <button class="btn" data-act="reset">Starta om</button>
+  ${S.auto&&can?`<button class="btn pri" data-act="pause">Pausa</button>`:`<button class="btn pri" data-act="run" ${can?'':'disabled'}>${S.ip===0?'Starta':'Fortsätt'}</button>`}
+  ${S.view==='flode'?`<button class="btn" data-act="step" ${can?'':'disabled'}>Stega</button>`:''}
+  <button class="btn sub" data-act="reset">Starta om</button>
   ${wv?`<button class="btn" data-act="view" data-v="${wv}">Öppna granskning</button>`:''}
   <span class="sp">${pill(st[0],st[1])}</span>
-  <button class="btn" data-act="pres" aria-pressed="${S.pres}">Presentationsläge</button>`;
+  <button class="btn sub" data-act="pres" aria-pressed="${S.pres}">Guide</button>`;
  document.body.classList.toggle('rm',S.view==='roadmap');
  $('content').innerHTML=(S.pres&&S.view!=='roadmap'?guide():'')+VIEW[S.view]();
  $('ov').innerHTML=S.pv?preview(S.pv):'';
 }
 function guide(){const p=PRES[S.ps],nx=PRES[S.ps+1],blocked=nx&&nx.need&&!done(nx.need);
- return `<div class="guide"><div><div class="k">${S.ps?`Steg ${S.ps} av 8`:'Presentation'}</div><h3>${p.t}</h3><p>${p.x}</p>
+ return `<div class="guide"><div><div class="k">${S.ps?`Steg ${S.ps} av 8`:'Presentation'}</div><h3>${p.t}</h3>
   <p class="val">${S.ps?'<b>Verksamhetsnytta:</b> ':''}${p.v}</p>
   ${S.stopped?'<p class="hint">Projektet är avbrutet. Välj Starta om för att börja om.</p>':blocked?`<p class="hint">Ett beslut av en person krävs för att gå vidare: ${WAIT[nx.need].n}.</p>`:''}</div>
   <div class="ga"><button class="btn" data-act="pprev" ${S.ps?'':'disabled'}>Föregående</button>
