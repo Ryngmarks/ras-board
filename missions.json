@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:13:54.298Z",
+  "generated_at": "2026-11-30T21:14:16.791Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T21:13:54.225Z",
+      "updated": "2026-11-30T21:14:16.717Z",
       "work_orders": [
         {
           "id": "F0",
@@ -515,6 +515,43 @@
           "done": "2026-11-27T03:25:26.526Z",
           "after": "MOV-2b",
           "result": "Rättat och bekräftat i det byggda spelet: alla 1600 mätta tryck ritas i rätt bildruta"
+        },
+        {
+          "id": "HOLD-06",
+          "title": "Varför svängen med hållen knapp ibland kommer en bildruta sent",
+          "status": "working",
+          "role": "implementer",
+          "started": "2026-11-30T21:14:16.435Z",
+          "after": "HOLD-05"
+        },
+        {
+          "id": "TRI-01",
+          "title": "Mockup: hjälten med 2 000, 5 000, 10 000 och 15 000 trianglar",
+          "status": "working",
+          "role": "implementer",
+          "started": "2026-11-30T21:14:16.502Z",
+          "after": "W06"
+        },
+        {
+          "id": "GATE-01",
+          "title": "Kontrollen räknar arbete i stället för tid",
+          "status": "todo",
+          "role": "implementer",
+          "after": "HOLD-06"
+        },
+        {
+          "id": "ZOOM-01",
+          "title": "Närmaste zoomläge flyttas från 80 till cirka 130",
+          "status": "todo",
+          "role": "implementer",
+          "after": "HOLD-06"
+        },
+        {
+          "id": "BODY-01",
+          "title": "Hjältar blockerar varandra, fiender blockerar inte",
+          "status": "todo",
+          "role": "implementer",
+          "after": "GATE-01"
         }
       ]
     },
