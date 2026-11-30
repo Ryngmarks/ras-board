@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:14:32.432Z",
+  "generated_at": "2026-11-30T12:45:30.466Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T12:14:32.361Z",
+      "updated": "2026-11-30T12:45:30.400Z",
       "work_orders": [
         {
           "id": "F0",
@@ -470,10 +470,12 @@
         {
           "id": "CLIP-B2",
           "title": "Stridslabbet, del 4: fyra kameror och avbrutna tagningar",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T12:14:32.361Z",
-          "after": "S13"
+          "done": "2026-11-30T12:45:30.400Z",
+          "after": "S13",
+          "result": "Klart: varje granskningsklipp kan tas med fyra kameror, och golvet har rutnät och måttstolpe"
         },
         {
           "id": "CLIP-C",
