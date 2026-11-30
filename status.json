@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-11-30T23:12:55Z",
+    "updated":  "2026-11-30T23:38:56Z",
     "projects":  [
                      "Clicker Land",
                      "Coach Helper",
@@ -111,16 +111,6 @@
                         "since":  "2026-11-30T21:14:01Z",
                         "agent":  "pm",
                         "model":  "claude/claude-fable-5-2",
-                        "effort":  "default"
-                    },
-                    {
-                        "role":  "implementer",
-                        "project":  "Copperglade",
-                        "state":  "working",
-                        "note":  "GATE-01b: granskningens rattningar",
-                        "since":  "2026-11-30T23:12:55Z",
-                        "agent":  "gate01b",
-                        "model":  "claude/claude-sonnet-5-5",
                         "effort":  "default"
                     }
                 ]
