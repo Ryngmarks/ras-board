@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:50:19.994Z",
+  "generated_at": "2026-11-30T23:51:09.478Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T23:50:19.921Z",
+      "updated": "2026-11-30T23:51:09.421Z",
       "work_orders": [
         {
           "id": "F0",
@@ -311,8 +311,9 @@
         {
           "id": "STD-01",
           "title": "Jämka stridsstandard och stilbibel efter dina svar",
-          "status": "todo",
+          "status": "working",
           "role": "solution-architect",
+          "started": "2026-11-30T23:51:09.421Z",
           "after": "Q-10"
         },
         {
