@@ -220,6 +220,37 @@ tbody tr:hover td{background:var(--sub)}
 @media (max-width:820px){.kh{display:none}}
 .suite .chip{cursor:help}
 
+/* slides */
+.rail{display:none!important}
+.shell{grid-template-columns:minmax(0,1fr)!important}
+.content{margin:0 auto}
+.cmd .tab[aria-pressed="true"]{background:none;border-color:transparent;color:var(--brand-d);box-shadow:inset 0 -2px 0 var(--brand);border-radius:0}
+div.stage{cursor:default}
+.stages.slim .stage{flex-direction:row;align-items:center;gap:10px;padding:10px 14px}
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:36px 44px 20px;display:flex;flex-direction:column;gap:24px;min-height:500px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.slide h2{font-size:32px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.slide .sub{font-size:18px;color:var(--muted);margin-top:4px}
+.sbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:24px;align-items:start}
+.sfoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line2);padding-top:12px}
+.slide table{font-size:15px}
+.slide td{padding:11px 12px}
+.dec{border:2px solid #C19C00;background:var(--wait-bg);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dec .k{font-size:12px;font-weight:700;color:var(--wait);letter-spacing:.04em;text-transform:uppercase}
+.dec h4{font-size:16px;font-weight:600;margin:0}
+.dec .btn{height:38px;padding:0 16px}
+.dec.done{border-color:#9FD89F;background:var(--ok-bg)}
+.dec.done .k{color:var(--ok)}
+.dec.done p{font-size:15.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.kpi .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.kpi .big{font-size:38px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi p{color:var(--muted)}
+.mail{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.mail .mh{display:flex;justify-content:space-between;color:var(--muted)}
+.mail h3{font-size:20px;font-weight:600}
+@media (max-width:820px){.slide{padding:22px 16px 16px}.slide h2{font-size:24px}.sbody{grid-template-columns:minmax(0,1fr)}.stages.slim b{font-size:13px}}
+
 /* roadmap */
 body.rm .note,body.rm .rail,body.rm .cmd{display:none}
 body.rm .shell{grid-template-columns:minmax(0,1fr)}
@@ -333,7 +364,7 @@ const FLOW=[
  {id:'tm3',con:'teams',stage:'offert',t:'Meddela: offert godkänd',d:'Säljteamet får veta att offerten är godkänd och klar att skicka till kunden.'}
 ];
 const IX=Object.fromEntries(FLOW.map((a,i)=>[a.id,i]));
-const WAIT={clar:{v:'krav',n:'klargörande av krav',own:'Ansvarig säljare'},eng:{v:'teknik',n:'teknisk granskning',own:'Engineering'},com:{v:'kommersiellt',n:'kommersiell granskning',own:'Sälj'},fin:{v:'offert',n:'slutgodkännande',own:'Behörig godkännare'}};
+const WAIT={clar:{v:'demo',n:'klargörande av krav',own:'Ansvarig säljare'},eng:{v:'demo',n:'teknisk granskning',own:'Engineering'},com:{v:'demo',n:'kommersiell granskning',own:'Sälj'},fin:{v:'demo',n:'slutgodkännande',own:'Behörig godkännare'}};
 const STAGES=[
  {id:'outlook',n:'Outlook',t:'Förfrågan tas emot',ms:[['outlook']]},
  {id:'sharepoint',n:'SharePoint',t:'Projektet skapas och lagras',ms:[['sp'],['pa']]},
@@ -344,6 +375,10 @@ const STAGES=[
 const NAV=[['roadmap','‹ Roadmap','cond','R'],['oversikt','Översikt','pa','≡'],
  ['grp','Stegen'],['outlook','Outlook','ai','1'],['sharepoint','SharePoint','ai','2'],['krav','Kravanalys','ai','3'],['teknik','Teknik','ai','4'],['kommersiellt','Kommersiellt','ai','5'],['offert','Offert','ai','6'],
  ['grp','Mer'],['flode','Flöde i detalj','cond','F'],['inforande','Införande','cond','i']];
+const SL=[{n:'Outlook',foot:'Outlook'},{n:'SharePoint',until:'tm1',foot:'SharePoint · Power Automate · A2 – Dokumentation'},
+ {n:'Kravanalys',until:'c1',wait:'clar',foot:'A1 – Kravintag · Copilot Studio-agent'},{n:'Teknik',until:'tm2',wait:'eng',foot:'A3 – Teknik · godkänd produktdatakälla'},
+ {n:'Kommersiellt',until:'a4',wait:'com',foot:'A4 – Kommersiell analys · Excel'},{n:'Offert',until:'a5',wait:'fin',foot:'A5 – Offert · Word-mall'},
+ {n:'Klar',until:'tm3',foot:'SharePoint · A2 – Dokumentation'}];
 const FOLD=['01_Original Documents','02_Requirements','03_Engineering','04_Commercial','05_Quotation','06_Approvals'];
 const FILES=[['Technical Specification.pdf','B','ts'],['Requirements.xlsx','A','rx'],['Drawings.pdf','A','dr'],['Customer Standard.pdf','C','cs']];
 const SRC={
@@ -377,8 +412,8 @@ const PRES=[
 ];
 
 let S,timer=null,H=[];
-const SNAP=new Set(['run','startflow','step','clar','engOk','comOk','finOk','comBack','finBack','stop']);
-function fresh(){return {ip:0,wait:null,auto:false,stopped:false,view:'roadmap',folder:null,pv:null,sel:null,pres:false,ps:0,mode:'',
+const SNAP=new Set(['next','run','startflow','step','clar','engOk','comOk','finOk','comBack','finBack','stop']);
+function fresh(){return {ip:0,wait:null,auto:false,stopped:false,view:'roadmap',folder:null,pv:null,sel:null,pres:false,slide:0,ps:0,mode:'',
   clar:null,dev:null,miss:null,t:0,at:{},log:[],teams:[],dec:[],rev:{eng:0,com:0,q:0}}}
 const done=id=>S.ip>IX[id];
 const now=()=>{const m=9*60+12+S.t;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
@@ -541,6 +576,53 @@ const notYet=t=>`<div class="panel"><div class="empty">${t}</div></div>`;
 const stopped=()=>`<div class="bar-info warn"><b>Projektet är avbrutet av en person.</b> Ingen offert tas fram. Välj Starta om för att prova en annan väg.</div>`;
 
 const VIEW={
+demo(){const k=S.slide,sl=SL[k],pend=!!S.wait&&sl.wait===S.wait&&!S.stopped,D=docs(),m=money();
+ const bar=`<div class="stages slim">${SL.slice(0,6).map((x,i)=>{const c=i<k||k===6?'done':i===k?(pend?'hold':'cur'):'';return `<div class="stage ${c}"><span class="sn">${c==='done'?'✓':i+1}</span><b>${x.n}</b></div>`}).join('')}</div>`;
+ const dn=key=>{const d=S.dec.find(x=>x.k===key);return d?`<div class="dec done"><span class="k">Beslutat av ${d.who}</span><p>${d.text}</p></div>`:''};
+ const B=[
+ ()=>({t:'Kunden skickar en förfrågan',s:'Ett mejl med fyra tekniska bilagor kommer in i Outlook.',
+  main:`<div class="mail"><div class="mh"><b style="color:var(--fg)">Example Customer AB</b><span>09:12</span></div><h3>RFQ-12345 – Request for Quotation</h3>
+   <div class="att">${FILES.map(f=>`<button data-act="pv" data-v="src:${f[2]}">${tile(f[0].endsWith('xlsx')?'excel':'pdf',f[0].endsWith('xlsx')?'X':'PDF')}${f[0]}</button>`).join('')}</div></div>`}),
+ ()=>({t:'Allt sparas i en projektmapp',s:'Förfrågan får ett eget ID och originalen läggs i SharePoint.',
+  main:`<div class="kpis"><div class="kpi"><span class="lbl">Projekt-ID</span><div class="big">RFQ-12345</div><p>Example Customer AB</p></div>
+   <div class="kpi"><span class="lbl">Sparat i SharePoint</span><div class="big">${D.length} dokument</div><p>Mejlet och fyra bilagor, oförändrade</p></div>
+   <div class="kpi"><span class="lbl">Mappar</span><div class="big">6</div><button class="lnk" data-act="folder" data-v="">Öppna projektmappen</button></div></div>`}),
+ ()=>({t:'Kraven tas fram ur dokumenten',s:'Varje krav pekar tillbaka på kundens eget dokument.',
+  main:`<div class="panel tw"><table style="min-width:520px"><thead><tr><th>Krav</th><th>Värde</th><th>Källa</th></tr></thead><tbody>
+   ${REQS.slice(0,4).map(q=>`<tr><td>${q[1]}</td><td class="num"><b>${q[2]}</b></td><td>${srcBtn(q[4])}</td></tr>`).join('')}
+   <tr><td>Omgivningstemperatur</td><td class="num">${S.clar?`<b>${S.clar==='ask'?'Fråga till kund':TEMP[S.clar]}</b>`:pill('wait','Oklart')}</td><td>${srcBtn('r5a')}</td></tr>
+   <tr><td>${REQS[4][1]}</td><td class="num"><b>${REQS[4][2]}</b></td><td>${srcBtn('r6')}</td></tr></tbody></table></div>`,
+  side:pend?`<div class="dec"><span class="k">Beslut av människa · Säljare</span><h4>Dokumenten anger två temperaturintervall. Vilket gäller?</h4><div class="opts">
+   ${opt('clar','strict',false,'−40 … +40 °C','Kundens standard')}${opt('clar','spec',false,'−25 … +40 °C','Tekniska specifikationen')}${opt('clar','ask',false,'Fråga kunden','Fortsätt med öppen punkt')}</div></div>`:dn('clar')}),
+ ()=>({t:'Kraven jämförs med våra produkter',s:'AI visar skillnaderna. Engineering avgör.',
+  main:`<div class="panel tw"><table style="min-width:520px"><thead><tr><th>Krav</th><th>Kunden</th><th>Vår produkt</th><th>Resultat</th></tr></thead><tbody>
+   ${cmp().map(q=>`<tr><td>${q[1]}</td><td class="num">${q[2]}</td><td class="num">${q[3]}</td><td>${pill(RES[q[4]][0],RES[q[4]][1])}</td></tr>`).join('')}</tbody></table></div>`,
+  side:pend?`<div class="dec"><span class="k">Beslut av människa · Engineering</span>
+   <h4>Krypsträckan är 300 mm för kort</h4><div class="opts">${opt('dev','variant',S.dev==='variant','Förläng krypsträckan','4650 mm · påverkar pris och ledtid')}${opt('dev','state',S.dev==='state','Offerera som avvikelse','4200 mm anges i offerten')}</div>
+   <h4>Seismiskt protokoll saknas</h4><div class="opts">${opt('miss','test',S.miss==='test','Lägg till provning','Påverkar pris och ledtid')}${opt('miss','open',S.miss==='open','Ange som öppen punkt','Undantag i offerten')}</div>
+   <div class="acts"><button class="btn pri" data-act="engOk" ${S.dev&&S.miss?'':'disabled'}>Godkänn</button><button class="btn" data-act="stop">Avvisa</button></div></div>`:dn('eng')}),
+ ()=>{const rk=comRisk();return {t:'Pris och ledtid räknas fram',s:'Samma räkneregler varje gång, på det Engineering har godkänt.',
+  main:`<div class="kpis"><div class="kpi"><span class="lbl">Pris per enhet</span><div class="big">${eur(m.cost)}</div><p>Grundpris ${eur(42000)}${m.cost>42000?' + '+eur(m.cost-42000)+' i tillägg':''}</p></div>
+   <div class="kpi"><span class="lbl">Ledtid</span><div class="big">${m.lead} veckor</div><p>${m.lead>20?pill('err',(m.lead-20)+' veckor över kundens önskemål'):pill('ok','Inom kundens önskemål på 20 veckor')}</p></div></div>
+   ${rk.length?`<div class="panel" style="margin-top:14px"><ul class="list">${rk.map(x=>`<li>${pill(x[0],'Risk')}<span>${x[1]}</span></li>`).join('')}</ul></div>`:''}`,
+  side:pend?`<div class="dec"><span class="k">Beslut av människa · Sälj</span><h4>Godkänner du pris och ledtid?</h4>
+   <div class="acts"><button class="btn pri" data-act="comOk">Godkänn</button><button class="btn" data-act="comBack">Tillbaka till Teknik</button><button class="btn" data-act="stop">Avvisa</button></div></div>`:dn('com')}},
+ ()=>({t:'Offertutkastet är klart',s:'Bara godkända uppgifter används. Inget skickas utan godkännande.',
+  main:`<div class="panel tw"><table><tbody>
+   <tr><td style="color:var(--muted)">Produkt</td><td><b>${S.dev==='variant'?'145-A-4200 med förlängd krypsträcka':'145-A-4200'}</b></td></tr>
+   <tr><td style="color:var(--muted)">Pris</td><td><b>${eur(m.cost)}</b> per enhet</td></tr>
+   <tr><td style="color:var(--muted)">Leverans</td><td><b>${m.lead} veckor</b> efter order</td></tr>
+   <tr><td style="color:var(--muted)">Att notera</td><td>${[S.dev==='state'?'Avvikelse i krypsträcka':'',S.miss==='open'?'Seismik som öppen punkt':'',S.clar==='ask'?'Temperatur bekräftas av kund':''].filter(Boolean).join(' · ')||'Inga avvikelser'}</td></tr></tbody></table></div>
+   <p style="margin-top:12px"><button class="lnk" data-act="pv" data-v="quote:0">Visa hela offerten</button></p>`,
+  side:pend?`<div class="dec"><span class="k">Beslut av människa · Behörig godkännare</span><h4>Får offerten skickas till kunden?</h4>
+   <div class="acts"><button class="btn pri" data-act="finOk">Godkänn</button><button class="btn" data-act="finBack">Skicka tillbaka</button></div></div>`:dn('fin')}),
+ ()=>({t:'Godkänd offert, sparad i SharePoint',s:'Fyra beslut fattade av människor. Allt går att spåra.',
+  main:`<div class="panel">${history()}</div><p style="margin-top:12px"><button class="lnk" data-act="folder" data-v="">Öppna projektmappen (${D.length} dokument)</button></p>`})
+ ][k]();
+ return bar+`<div class="slide"><div><h2>${B.t}</h2><p class="sub">${B.s}</p></div>${S.stopped?stopped():''}
+  ${B.side?`<div class="sbody"><div>${B.main}</div><div>${B.side}</div></div>`:`<div>${B.main}</div>`}
+  <div class="sfoot"><span>${sl.foot}</span><span>${pend?'<b style="color:var(--wait)">Ett beslut krävs för att gå vidare</b>':k<6&&!S.stopped?'Nästa: →':''}</span></div></div>`},
+
 roadmap(){const P=[
  ['done','ok','Fungerar','Mejl till SharePoint','Kundens mejl och bilagor läggs upp i SharePoint.'],
  ['done','info','Fungerar · utvecklas','Summering av tekniska specifikationer','En agent sammanfattar kundens tekniska specifikationer.'],
@@ -560,7 +642,7 @@ roadmap(){const P=[
   <div class="fnpl"><b>PL – Projektledare</b><span>Ska hålla ihop förfrågan från start till mål: starta rätt funktion i rätt ordning och stanna när en person ska besluta. Kvar att bygga. I dag startas varje steg manuellt.</span></div>
   <div class="fns">${F.map(f=>`<div class="fn ${f[3]?'':'todo'}"><span class="c">${f[0]}</span><h3>${f[1]}</h3>${pill(f[4],f[5])}<dl><div><dt>Ska göra</dt><dd class="n">${f[2]}</dd></div><div><dt>Fungerar i dag</dt><dd>${f[3]||'Inte påbörjat'}</dd></div></dl></div>`).join('')}</div></div>
  <div class="panel"><div class="ph">Vad det ger Sälj när hela flödet är på plats</div><div class="pb" style="font-size:15.5px"><ul class="blist" style="gap:8px"><li><b>Mindre administration</b> per förfrågan. Dokument sorteras och krav sammanställs åt säljaren.</li><li><b>Risker syns före offert.</b> Tekniska avvikelser och för långa ledtider flaggas tidigt.</li><li><b>Varje beslut går att spåra</b> till vem som godkände och till kundens egna dokument.</li></ul></div></div>
- <div class="rmcta"><button class="btn pri" data-act="view" data-v="oversikt">Visa demon av målbilden</button><span>Demon är simulerad och inte en Microsoft-produkt. Den visar hur hela flödet är tänkt. Stegen märkta Kvar har ingen tidplan ännu.</span></div>`},
+ <div class="rmcta"><button class="btn pri" data-act="view" data-v="demo">Visa demon av målbilden</button><span>Demon är simulerad och inte en Microsoft-produkt. Den visar hur hela flödet är tänkt. Stegen märkta Kvar har ingen tidplan ännu.</span></div>`},
 
 oversikt(){const st=status(),ms=missing(),rk=risks(),n=ms.length+rk.length,end=S.ip>=FLOW.length;
  const hero=S.stopped?['err','Avbruten','Projektet är avbrutet','reset','Starta om']
@@ -692,16 +774,15 @@ function render(){
  const wv=S.wait&&!S.stopped?WAIT[S.wait].v:null;
  $('rail').innerHTML=NAV.map(n=>n[0]==='grp'?`<div class="grp">${n[1]}</div>`:`<button class="nav" data-act="view" data-v="${n[0]}" aria-current="${S.view===n[0]}">${tile(n[2],n[3])}${n[1]}${wv===n[0]?'<span class="dot" title="Väntar på person"></span>':''}</button>`).join('');
  const end=S.ip>=FLOW.length,st=status(),can=!S.wait&&!S.stopped&&!end;
- $('cmd').innerHTML=`
-  <button class="btn" data-act="back" ${H.length?'':'disabled'} aria-label="Föregående steg">←</button>
-  <button class="btn pri" data-act="run" ${can?'':'disabled'}>${S.ip===0?'Starta':'Nästa steg'} →</button>
-  <button class="btn sub" data-act="reset">Starta om</button>
-  ${wv?`<button class="btn" data-act="view" data-v="${wv}">Öppna granskning</button>`:''}
-  <span class="kh">Stega med piltangenterna ← →</span>
-  <span class="sp">${pill(st[0],st[1])}</span>
-  <button class="btn sub" data-act="pres" aria-pressed="${S.pres}">Guide</button>`;
+ const pend=!!S.wait&&SL[S.slide].wait===S.wait;
+ $('cmd').innerHTML=`<button class="btn sub" data-act="view" data-v="roadmap">‹ Roadmap</button>
+  ${[['demo','Presentation'],['sharepoint','Dokument'],['flode','Flöde'],['inforande','Införande']].map(t=>`<button class="btn sub tab" data-act="view" data-v="${t[0]}" aria-pressed="${S.view===t[0]}">${t[1]}</button>`).join('')}
+  <span class="sp kh">Stega med piltangenterna</span>
+  <button class="btn" data-act="back" ${H.length?'':'disabled'} aria-label="Föregående">←</button>
+  <button class="btn pri" data-act="next" ${S.stopped||S.slide>=6||pend?'disabled':''} aria-label="Nästa">→</button>
+  <button class="btn sub" data-act="reset">Starta om</button>`;
  document.body.classList.toggle('rm',S.view==='roadmap');
- $('content').innerHTML=(S.pres&&S.view!=='roadmap'?guide():'')+VIEW[S.view]();
+ $('content').innerHTML=VIEW[S.view]();
  $('ov').innerHTML=S.pv?preview(S.pv):'';
 }
 function guide(){const p=PRES[S.ps],nx=PRES[S.ps+1],blocked=nx&&nx.need&&!done(nx.need);
@@ -722,18 +803,19 @@ const ACT={
  pnext(){goStep(S.ps+1)},
  pprev(){S.ps--;S.view=PRES[S.ps].view;if('folder' in PRES[S.ps])S.folder=PRES[S.ps].folder},
  run(){S.mode='step';S.auto=false;halt();step()},
- back(){if(!H.length)return;const keep={pres:S.pres,ps:S.ps,view:S.view,folder:S.folder};S=Object.assign(JSON.parse(H.pop()),keep,{pv:null})},
+ back(){if(!H.length)return;const keep={view:S.view,folder:S.folder};S=Object.assign(JSON.parse(H.pop()),keep,{pv:null})},
  startflow(){S.mode='step';S.auto=false;step();S.view='flode'},
  pause(){S.auto=false;halt()},
  step(){S.mode='step';S.auto=false;halt();step()},
- reset(){halt();H=[];const pres=S.pres;S=fresh();S.pres=pres;S.view='oversikt'},
+ reset(){halt();H=[];S=fresh();S.view='demo'},
+ next(){const sl=SL[S.slide];if(S.stopped||S.slide>=6||(S.wait&&sl.wait===S.wait))return;S.mode='step';S.slide++;if(SL[S.slide].until)runTo(SL[S.slide].until)},
  clar(v){S.clar=v;log('Person','Klargörande: omgivningstemperatur '+TEMP[v]);log('A2','Kravregister uppdaterat till Rev B');decide('clar','Klargörande av krav','Omgivningstemperatur: '+TEMP[v],'Ansvarig säljare','Besvarad')},
  dev(v){S.dev=v},miss(v){S.miss=v},
  engOk(){if(!(S.dev&&S.miss))return;log('Person','Tekniskt underlag godkänt av Engineering');decide('eng','Teknisk granskning',DEVT[S.dev]+'. '+MIST[S.miss]+'.','Engineering')},
  comOk(){log('Person','Kommersiellt underlag godkänt av Sälj');decide('com','Kommersiell granskning','Prisbas '+eur(money().cost)+', ledtid '+money().lead+' veckor.','Sälj')},
  finOk(){log('Person','Offerten godkänd av behörig person');decide('fin','Slutgodkännande','Offert Rev '+L(S.rev.q)+' godkänd för att skickas till kunden.','Behörig godkännare')},
- comBack(){log('Person','Skickat tillbaka till Teknik för ny granskning');S.dec=S.dec.filter(d=>d.k!=='eng');S.rev.eng++;S.rev.com++;S.ip=IX.eng;S.wait=null;halt();settle();S.view='teknik'},
- finBack(){log('Person','Offerten skickad tillbaka för revidering');S.dec=S.dec.filter(d=>d.k!=='com');S.rev.q++;S.ip=IX.com;S.wait=null;settle();S.view='kommersiellt'},
+ comBack(){log('Person','Skickat tillbaka till Teknik för ny granskning');S.dec=S.dec.filter(d=>d.k!=='eng');S.rev.eng++;S.rev.com++;S.ip=IX.eng;S.wait=null;halt();settle();S.slide=3;S.view='demo'},
+ finBack(){log('Person','Offerten skickad tillbaka för revidering');S.dec=S.dec.filter(d=>d.k!=='com');S.rev.q++;S.ip=IX.com;S.wait=null;settle();S.slide=4;S.view='demo'},
  stop(){S.stopped=true;S.auto=false;halt();log('Person','Projektet avbrutet vid '+WAIT[S.wait].n)}
 };
 document.addEventListener('click',e=>{
@@ -741,19 +823,18 @@ document.addEventListener('click',e=>{
  if(b.classList.contains('ov')&&e.target!==b)return;
  const act=b.dataset.act,y=window.scrollY,v0=S.view;
  if(SNAP.has(act))H.push(JSON.stringify(S));
- ACT[act](b.dataset.v);render();
+ const s0=S.slide;
+ ACT[act](b.dataset.v);if(act==='next'&&S.slide===s0)H.pop();render();
  if(act==='pv'){const c=$('closePv');c&&c.focus()}
  else if(S.view!==v0||act==='pnext'||act==='pprev'||act==='folder')window.scrollTo(0,0);
  else window.scrollTo(0,y);
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&S.pv){S.pv=null;render();return}
- if(S.pv||S.view==='roadmap'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(S.pv||S.view!=='demo'||e.altKey||e.ctrlKey||e.metaKey)return;
  const fwd=e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button,summary,a,input')),bk=e.key==='ArrowLeft';
  if(!fwd&&!bk)return;e.preventDefault();
- if(bk)ACT.back();
- else if(S.wait&&!S.stopped)S.view=WAIT[S.wait].v;
- else if(!S.stopped&&S.ip<FLOW.length){H.push(JSON.stringify(S));ACT.run()}
+ if(bk)ACT.back();else{const n=S.slide;H.push(JSON.stringify(S));ACT.next();if(S.slide===n)H.pop()}
  render()});
 S=fresh();render();
 })();
