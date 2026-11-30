@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T10:50:38.903Z",
+  "generated_at": "2026-11-30T12:12:28.441Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T10:50:38.841Z",
+      "updated": "2026-11-30T12:12:28.380Z",
       "work_orders": [
         {
           "id": "F0",
@@ -417,10 +417,45 @@
         {
           "id": "HOLD-04",
           "title": "Mätning av hållen musknapp i det byggda spelet",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T10:50:38.841Z",
-          "after": "HOLD-02c"
+          "done": "2026-11-30T12:12:28.234Z",
+          "after": "HOLD-02c",
+          "result": "Bildkostnad högst 3,4 ms mot gränsen 6. Riktningsändring missar 50 ms vid 60 bilder per sekund"
+        },
+        {
+          "id": "Q-17",
+          "title": "Ditt val: riktningsändring med hållen knapp missar 50 ms vid 60 bilder",
+          "status": "owner",
+          "role": "project-manager",
+          "started": "2026-11-30T12:12:28.309Z",
+          "after": "HOLD-04",
+          "decision": {
+            "summary": "Att gå med hållen musknapp är nu mätt i det byggda spelet. Vid 60 bilder per sekund syns en riktningsändring för sent i 10 till 16 av 100 fall: 50,3 till 50,5 ms mot din gräns på 50 ms. Vid 144 bilder per sekund tar det under 15 ms. Projektledaren har inte ändrat något.",
+            "questions": [
+              {
+                "id": "hallen-knapp-50ms",
+                "text": "Vad ska göras åt att riktningsändringen missar 50 ms vid 60 bilder per sekund?",
+                "note": "I de sena fallen visas svängen en bildruta senare, cirka 17 ms. Övriga 84 till 90 av 100 syns efter 34 ms. Ett vanligt klick är sent mycket mer sällan. Orsaken är inte bevisad än.",
+                "options": [
+                  {
+                    "label": "A: gränsen står kvar, missen noteras",
+                    "text": "Inget byggs nu. Missen står kvar som känd brist och orsaken undersöks när bildrutornas tidsbudget ändå ses över senare i planen.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: undersök orsaken nu",
+                    "text": "Ett eget arbete mäter varför svängen oftare hamnar en bildruta sent än ett klick och föreslår en rättning. Det tar tid från nästa steg i planen."
+                  },
+                  {
+                    "label": "C: godta 52 ms vid 60 bilder",
+                    "text": "Gränsen för just hållen knapp vid 60 bilder per sekund höjs till 52 ms. Då räknas dagens resultat som godkänt."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "CAM-01",
