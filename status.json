@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-11-30T12:46:51Z",
+    "updated":  "2026-11-30T12:57:17Z",
     "projects":  [
                      "Clicker Land",
                      "Coach Helper",
@@ -113,16 +113,6 @@
                         "model":  "claude/claude-fable-5-2",
                         "effort":  "default",
                         "for":  "owner"
-                    },
-                    {
-                        "role":  "implementer",
-                        "project":  "Copperglade",
-                        "state":  "working",
-                        "note":  "W06: budgetar for lagsta dator",
-                        "since":  "2026-11-30T12:46:51Z",
-                        "agent":  "w06",
-                        "model":  "claude/claude-opus-5-5",
-                        "effort":  "default"
                     }
                 ]
 }
