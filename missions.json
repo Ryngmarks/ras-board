@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:43:09.098Z",
+  "generated_at": "2026-11-30T22:33:12.329Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T21:43:09.028Z",
+      "updated": "2026-11-30T22:33:12.262Z",
       "work_orders": [
         {
           "id": "F0",
@@ -519,10 +519,12 @@
         {
           "id": "HOLD-06",
           "title": "Varför svängen med hållen knapp ibland kommer en bildruta sent",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T21:14:16.435Z",
-          "after": "HOLD-05"
+          "done": "2026-11-30T22:33:12.110Z",
+          "after": "HOLD-05",
+          "result": "Klart: orsaken visad med mätning. Tre rättningar föreslagna, ingen byggd"
         },
         {
           "id": "TRI-01",
@@ -618,6 +620,35 @@
                   {
                     "label": "B: lika skarp som figurerna",
                     "text": "Miljön blir lika skarp som figurerna i närmaste zoom. Minnet för miljötexturer växer till cirka 177 MB."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "Q-21",
+          "title": "Ditt val: ska rättningen av den sena svängen byggas?",
+          "status": "owner",
+          "role": "project-manager",
+          "started": "2026-11-30T22:33:12.187Z",
+          "after": "HOLD-06",
+          "decision": {
+            "summary": "Orsaken till den sena svängen är funnen och visad med mätning. Hjälten ritas mellan två steg i simuleringen, och när bildrutan hamnar precis i början av ett steg syns svängen knappt förrän i nästa bildruta. Mellan 21 och 80 av 200 svängar blir sena, mot högst 10. Inget är rättat än.",
+            "questions": [
+              {
+                "id": "sen-svang-rattning",
+                "text": "Ska den föreslagna rättningen byggas?",
+                "note": "Förslaget: din egen hjälte ritas en liten bit framåt i tiden, 3 till 8 tusendels sekund. Servern räknar som förut och inget ändras för andra spelare. Uppskattat resultat är 0 till 4 sena svängar av 200, men det är inte provat.",
+                "options": [
+                  {
+                    "label": "A: bygg rättningen",
+                    "text": "Rättningen byggs och mäts i det byggda spelet. Samtidigt lagas två fel i mätverktyget som mätningen hittade. Håller den inte måttet får du se siffrorna.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "B: lämna tills vidare",
+                    "text": "Inget byggs. Missen står kvar som känd brist vid 60 bilder per sekund. Vid 144 bilder per sekund klaras gränsen redan."
                   }
                 ]
               }
