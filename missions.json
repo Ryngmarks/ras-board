@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T10:28:24.376Z",
+  "generated_at": "2026-11-30T10:50:38.903Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T10:28:24.309Z",
+      "updated": "2026-11-30T10:50:38.841Z",
       "work_orders": [
         {
           "id": "F0",
@@ -407,16 +407,19 @@
         {
           "id": "HOLD-02c",
           "title": "Kontroll att hållen musknapp ger samma resultat i alla körmiljöer",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T10:28:24.202Z",
-          "after": "TOOL-01"
+          "done": "2026-11-30T10:50:38.731Z",
+          "after": "TOOL-01",
+          "result": "Klart: en hållen musknapp ger exakt samma resultat i alla tre körmiljöerna"
         },
         {
           "id": "HOLD-04",
-          "title": "Hållen musknapp, del 5: mätning i det byggda spelet mot 6 ms och 50 ms",
-          "status": "todo",
+          "title": "Mätning av hållen musknapp i det byggda spelet",
+          "status": "working",
           "role": "implementer",
+          "started": "2026-11-30T10:50:38.841Z",
           "after": "HOLD-02c"
         },
         {
