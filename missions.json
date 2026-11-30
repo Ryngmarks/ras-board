@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:14:16.791Z",
+  "generated_at": "2026-11-30T21:31:47.972Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T21:14:16.717Z",
+      "updated": "2026-11-30T21:31:47.908Z",
       "work_orders": [
         {
           "id": "F0",
@@ -527,10 +527,12 @@
         {
           "id": "TRI-01",
           "title": "Mockup: hjälten med 2 000, 5 000, 10 000 och 15 000 trianglar",
-          "status": "working",
+          "status": "done",
           "role": "implementer",
           "started": "2026-11-30T21:14:16.502Z",
-          "after": "W06"
+          "done": "2026-11-30T21:31:47.762Z",
+          "after": "W06",
+          "result": "Klart: fyra versioner på bild. 10 000 och 15 000 skiljer sig knappt i spelstorlek"
         },
         {
           "id": "GATE-01",
@@ -552,6 +554,43 @@
           "status": "todo",
           "role": "implementer",
           "after": "GATE-01"
+        },
+        {
+          "id": "Q-19",
+          "title": "Ditt val: hur många trianglar hjälten får ha",
+          "status": "owner",
+          "role": "project-manager",
+          "started": "2026-11-30T21:31:47.837Z",
+          "after": "TRI-01",
+          "decision": {
+            "summary": "Mockupen är klar: samma hjälte byggd med 2 000, 5 000, 10 000 och 15 000 trianglar, visad i spelets kamera och som porträtt. Mätt på bilderna skiljer 10 000 och 15 000 sig i 2 till 3 procent av hjältens pixlar. Bilderna ligger i mappen logs/review/n01-aaa-plan/tri-r01.",
+            "questions": [
+              {
+                "id": "hjalte-trianglar",
+                "text": "Hur många trianglar får hjälten ha som mest?",
+                "note": "Mockupen är byggd av ett skript utan texturer, så en handgjord modell ser bättre ut vid varje antal. Böjbara leder kräver några extra trianglar som inte är med. Antalet väger tyngst när många spelare står i bild samtidigt.",
+                "options": [
+                  {
+                    "label": "10 000",
+                    "text": "Det lägsta som håller i porträttet: fingrar, läsbart ansikte och rustning i lager. Tjugo hjältar i bild blir 200 000 trianglar av högst 500 000.",
+                    "recommended": true
+                  },
+                  {
+                    "label": "5 000",
+                    "text": "Håller i spelets närmaste zoom, med separata rustningsdelar. I porträttet syns vantlika händer och ett enkelt ansikte, så karaktärsskärmen bör då visa en målad bild."
+                  },
+                  {
+                    "label": "15 000",
+                    "text": "Som i förslaget. Lägger till nitar och finare kanter som knappt syns i spelstorlek och som en textur kan bära billigare."
+                  },
+                  {
+                    "label": "2 000",
+                    "text": "Kroppen i ett stycke med rustningen som färgfält. Billigast, men märkbart enklare även i spelstorlek."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
