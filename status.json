@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-11-30T21:14:01Z",
+    "updated":  "2026-11-30T21:31:50Z",
     "projects":  [
                      "Clicker Land",
                      "Coach Helper",
@@ -110,16 +110,6 @@
                         "note":  "HOLD-06: sen svang mats",
                         "since":  "2026-11-30T21:13:57Z",
                         "agent":  "hold06",
-                        "model":  "claude/claude-opus-5-5",
-                        "effort":  "default"
-                    },
-                    {
-                        "role":  "implementer",
-                        "project":  "Copperglade",
-                        "state":  "working",
-                        "note":  "TRI-01: triangelmockup",
-                        "since":  "2026-11-30T21:13:59Z",
-                        "agent":  "tri01",
                         "model":  "claude/claude-opus-5-5",
                         "effort":  "default"
                     },
