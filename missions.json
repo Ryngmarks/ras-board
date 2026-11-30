@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:26:49.462Z",
+  "generated_at": "2026-11-30T21:13:54.298Z",
   "missions": [
     {
       "project": "Clicker Land",
@@ -69,7 +69,7 @@
       "id": "n01-aaa-plan",
       "name": "Plan och ryggrad för AAA-kvalitet",
       "phase": "build",
-      "updated": "2026-11-30T13:26:49.398Z",
+      "updated": "2026-11-30T21:13:54.225Z",
       "work_orders": [
         {
           "id": "F0",
@@ -115,44 +115,10 @@
         {
           "id": "Q-01",
           "title": "Ska hjältar blockera varandra?",
-          "status": "owner",
+          "status": "done",
           "started": "2026-11-14T04:36:11.000Z",
-          "decision": {
-            "summary": "I dag har en stillastående kropp företräde: en hjälte som står i en dörröppning spärrar den, och en folkmassa fastnar bakom den som står still. Valet avgör två öppna fynd i rörelsekoden.",
-            "questions": [
-              {
-                "id": "Q1",
-                "text": "Ska spelarnas hjältar blockera varandra?",
-                "options": [
-                  {
-                    "label": "A Nej, de går igenom varandra",
-                    "text": "Ingen kan spärra en dörr och trängsel uppstår inte. Så fungerar det i Albion Online.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B Ja, de blockerar varandra",
-                    "text": "Kroppar känns fasta, men en stillastående spelare kan spärra vägen, och två som går in i varandra kan se en liten knuff i efterhand."
-                  }
-                ]
-              },
-              {
-                "id": "Q2",
-                "text": "Ska fiender blockera hjältar?",
-                "options": [
-                  {
-                    "label": "A Ja"
-                  },
-                  {
-                    "label": "B Nej"
-                  },
-                  {
-                    "label": "C Bestäm när första fienden byggs",
-                    "recommended": true
-                  }
-                ]
-              }
-            ]
-          }
+          "done": "2026-11-30T21:13:53.119Z",
+          "result": "Ditt svar: hjältar blockerar varandra, fiender blockerar inte hjältar"
         },
         {
           "id": "S11B",
@@ -214,47 +180,12 @@
         {
           "id": "Q-08",
           "title": "Efter analysen: närmaste zoomläge och ett tredje klipp",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-14T22:43:12.125Z",
+          "done": "2026-11-30T21:13:53.200Z",
           "after": "REF",
-          "decision": {
-            "summary": "Djupanalysen av dina två klipp är klar. Två saker behöver ditt svar: hur nära kameran ska kunna gå, och om du vill spela in ett tredje kort klipp för det som inte gick att mäta.",
-            "questions": [
-              {
-                "id": "Q-08a",
-                "text": "Ska det närmaste zoomläget ligga närmare än 80?",
-                "note": "I ditt Albion-klipp används två lägen: ett vidare i strid, där hjälten är cirka 100 till 120 pixlar hög, och ett nära i staden, där han är cirka 170 till 220 pixlar. Vårt närmaste läge på 80 ger cirka 110 pixlar, alltså ungefär som Albions stridsläge.",
-                "options": [
-                  {
-                    "label": "Behåll 80",
-                    "text": "Närmaste läget blir som Albions stridsläge. Modeller och texturer behöver inte mer detalj än planerat."
-                  },
-                  {
-                    "label": "Gå närmare, cirka 130",
-                    "text": "Som Albions stadsläge: hjälten blir ungefär 180 pixlar hög och utrustningen syns ordentligt. Kräver ungefär två och en halv gånger så detaljerade texturer på figurer.",
-                    "recommended": true
-                  }
-                ]
-              },
-              {
-                "id": "Q-08b",
-                "text": "Vill du spela in ett tredje kort klipp i Albion?",
-                "note": "Det som saknas: tio vanliga slag mot en stillastående fiende utan annat i bild, stå still till fots i båda zoomlägena, samt en löpning med tvär vändning på slät mark. Cirka två minuter.",
-                "options": [
-                  {
-                    "label": "Ja",
-                    "text": "Säg till när du står redo, så startar projektledaren inspelningen. Då blir även grundattacken uppmätt.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Nej, det räcker",
-                    "text": "Grundattackens tider behålls som startvärden och du bedömer känslan själv när den första riktiga attacken är spelbar."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Ditt svar: närmaste zoom blir cirka 130, inget tredje klipp"
         },
         {
           "id": "SKEL",
@@ -297,112 +228,12 @@
         {
           "id": "Q-11",
           "title": "Hur ska hållen musknapp bete sig?",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-15T05:58:18.297Z",
+          "done": "2026-11-30T21:13:53.267Z",
           "after": "HOLD-A",
-          "decision": {
-            "summary": "Arkitekten har specificerat hur hjälten går medan musknappen hålls in, och specifikationen är granskad och reviderad. Sex saker märker du som spelare och avgör därför själv. Inget av dem syns i dina Albion-klipp. Bygget kan börja utan svaren, med de rekommenderade valen.",
-            "questions": [
-              {
-                "id": "H-slapp",
-                "text": "Vad gör hjälten när du släpper musknappen?",
-                "note": "Gäller när du har hållit in knappen och hjälten följer pekaren.",
-                "options": [
-                  {
-                    "label": "Går fram till där pekaren var",
-                    "text": "Hjälten går klart till platsen där pekaren var när du släppte, precis som efter ett vanligt klick där. Vill du stanna klickar du intill hjälten.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Stannar direkt",
-                    "text": "Hjälten stannar där den står, inom ungefär en tredjedels meter."
-                  }
-                ]
-              },
-              {
-                "id": "H-vagg",
-                "text": "Du håller pekaren på en plats bakom en vägg. Ska hjälten hitta vägen runt?",
-                "options": [
-                  {
-                    "label": "Ja, samma väg som vid ett klick",
-                    "text": "Hjälten går runt hindret, på samma väg som ett klick på platsen skulle ge. Att hålla in fungerar då likadant som att klicka.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Nej, rakt mot pekaren",
-                    "text": "Hjälten går rakt mot pekaren och stannar vid väggen."
-                  }
-                ]
-              },
-              {
-                "id": "H-formaga",
-                "text": "Du håller in knappen och använder en förmåga. Vad händer när förmågan är klar och du fortfarande håller in?",
-                "note": "Gäller från steg 1.4, när riktiga attacker finns. Tills dess väntar spelet på ett nytt tryck.",
-                "options": [
-                  {
-                    "label": "Hjälten följer pekaren igen",
-                    "text": "Hjälten börjar följa pekaren igen av sig själv. Hållen knapp betyder då alltid fortsätt gå.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Inget förrän nytt tryck",
-                    "text": "Hjälten står kvar tills du släpper och trycker in knappen igen."
-                  }
-                ]
-              },
-              {
-                "id": "H-markor",
-                "text": "Hur ska markören på marken bete sig medan du håller in?",
-                "options": [
-                  {
-                    "label": "Visas vid tryck och vid släpp",
-                    "text": "Markören visas där du tryckte, är borta medan du håller in och visas igen där du släpper.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Följer pekaren hela tiden",
-                    "text": "Markören flyttar sig med pekaren så länge knappen är intryckt. Den hoppar då många gånger per sekund."
-                  },
-                  {
-                    "label": "Visas aldrig vid hållen knapp",
-                    "text": "Markören visas bara vid vanliga klick."
-                  }
-                ]
-              },
-              {
-                "id": "H-pahjalten",
-                "text": "Du håller in knappen och låter pekaren vila på hjälten själv. Vad händer?",
-                "options": [
-                  {
-                    "label": "Hjälten stannar",
-                    "text": "Att peka på sig själv betyder stanna. Hjälten vrider sig aldrig på stället.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Hjälten går klart",
-                    "text": "Hjälten går färdigt den förflyttning den höll på med. Det kan bli flera meter om du flyttade pekaren dit snabbt."
-                  }
-                ]
-              },
-              {
-                "id": "H-kort-tryck",
-                "text": "Ett kort tryck medan hjälten går: vart ska hjälten?",
-                "note": "Kameran följer hjälten, så marken under en stillastående pekare flyttar sig med hjälten.",
-                "options": [
-                  {
-                    "label": "Dit du tryckte",
-                    "text": "Trycket räknas som ett klick på platsen du tryckte på, om du inte rör musen en aning (cirka 12 pixlar) eller håller in längre än 0,4 sekunder. Då börjar hjälten följa pekaren.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Dit pekaren är när du släpper",
-                    "text": "Varje tryck längre än 0,15 sekunder följer pekaren. Ett tryck på 0,3 sekunder slutar då ungefär 1,5 meter bortom platsen du klickade på."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Godkänt som byggt, med de rekommenderade valen"
         },
         {
           "id": "HOLD-02c",
@@ -427,35 +258,12 @@
         {
           "id": "Q-17",
           "title": "Ditt val: riktningsändring med hållen knapp missar 50 ms vid 60 bilder",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-30T12:12:28.309Z",
+          "done": "2026-11-30T21:13:53.688Z",
           "after": "HOLD-04",
-          "decision": {
-            "summary": "Att gå med hållen musknapp är nu mätt i det byggda spelet. Vid 60 bilder per sekund syns en riktningsändring för sent i 10 till 16 av 100 fall: 50,3 till 50,5 ms mot din gräns på 50 ms. Vid 144 bilder per sekund tar det under 15 ms. Projektledaren har inte ändrat något.",
-            "questions": [
-              {
-                "id": "hallen-knapp-50ms",
-                "text": "Vad ska göras åt att riktningsändringen missar 50 ms vid 60 bilder per sekund?",
-                "note": "I de sena fallen visas svängen en bildruta senare, cirka 17 ms. Övriga 84 till 90 av 100 syns efter 34 ms. Ett vanligt klick är sent mycket mer sällan. Orsaken är inte bevisad än.",
-                "options": [
-                  {
-                    "label": "A: gränsen står kvar, missen noteras",
-                    "text": "Inget byggs nu. Missen står kvar som känd brist och orsaken undersöks när bildrutornas tidsbudget ändå ses över senare i planen.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: undersök orsaken nu",
-                    "text": "Ett eget arbete mäter varför svängen oftare hamnar en bildruta sent än ett klick och föreslår en rättning. Det tar tid från nästa steg i planen."
-                  },
-                  {
-                    "label": "C: godta 52 ms vid 60 bilder",
-                    "text": "Gränsen för just hållen knapp vid 60 bilder per sekund höjs till 52 ms. Då räknas dagens resultat som godkänt."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Ditt svar: orsaken undersöks nu (HOLD-06)"
         },
         {
           "id": "CAM-01",
@@ -494,9 +302,11 @@
         {
           "id": "REF-05",
           "title": "Tredje inspelningen: grundattacker, zoomlägen och hållen musknapp",
-          "status": "todo",
+          "status": "done",
           "role": "research",
-          "after": "Q-08"
+          "done": "2026-11-30T21:13:53.823Z",
+          "after": "Q-08",
+          "result": "Struket: du valde att inte spela in ett tredje klipp"
         },
         {
           "id": "STD-01",
@@ -518,67 +328,12 @@
         {
           "id": "Q-18",
           "title": "Ditt val: budgetförslaget, lägsta datorns processor och hur tidsgränser bedöms",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-30T12:57:14.133Z",
+          "done": "2026-11-30T21:13:53.754Z",
           "after": "W06",
-          "decision": {
-            "summary": "Ett förslag till budgetar finns nu: vad en bildruta, en modell och ett område får kosta på en dator med RTX 2070. Alla tal för den datorn är uträknade från utvecklingsdatorn, inget är mätt. Utvecklingsdatorn är ungefär dubbelt så snabb, inte mycket snabbare som tidigare antogs.",
-            "questions": [
-              {
-                "id": "budget-godkann",
-                "text": "Godkänner du budgetförslaget som utgångspunkt?",
-                "note": "Hjälten får 15 000 trianglar och en textur på 1024 gånger 1024. En strid i bild får högst 500 000 trianglar. Dagens spel använder ungefär en tiondel av bildrutans tid, resten är till för grafik som kommer.",
-                "options": [
-                  {
-                    "label": "A: godkänn som utgångspunkt",
-                    "text": "Talen gäller tills en mätning på en riktig dator eller den första riktiga modellen visar något annat. Då ändras de och du får se ändringen.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: vänta med godkännandet",
-                    "text": "Förslaget ligger kvar som utkast tills det finns en mätning på en dator med RTX 2070. Steg 1.8 kan inte planeras i detalj innan dess."
-                  }
-                ]
-              },
-              {
-                "id": "budget-golvdator",
-                "text": "Vilken processor ska den lägsta datorn ha, och finns en sådan dator att mäta på?",
-                "note": "Du har sagt RTX 2070 men ingen processor. Uträkningen kan slå fel med en fjärdedel åt båda håll, så utan en riktig mätning är gränserna osäkra.",
-                "options": [
-                  {
-                    "label": "A: sexkärnig från 2018 och en riktig dator",
-                    "text": "Lägsta processor blir en sexkärnig från 2018 till 2019 med 16 GB minne. En begagnad eller lånad dator med RTX 2070 ordnas före steg 1.8 så att det går att mäta på riktigt.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: sexkärnig, mät bara här",
-                    "text": "Samma processor antas, men ingen riktig dator ordnas. Prestandan på lägsta dator förblir uträknad och kan visa sig fel först hos spelare."
-                  },
-                  {
-                    "label": "C: jag anger en annan processor",
-                    "text": "Du skriver vilken processor och hur mycket minne som ska gälla, och budgetarna räknas om efter det."
-                  }
-                ]
-              },
-              {
-                "id": "budget-klockgranser",
-                "text": "Hur ska kodens tidsgränser bedömas i kontrollen?",
-                "note": "Fem gränser mäts i dag som värsta tid på utvecklingsdatorn. De faller ibland utan fel i koden och skulle inte hålla på lägsta dator enligt uträkningen.",
-                "options": [
-                  {
-                    "label": "A: räkna arbete i stället för tid",
-                    "text": "Kontrollen fäller på antal sökningar och sökta rutor, som är samma på alla datorer. Tiderna skrivs ut och jämförs med lägsta datorns budget, men fäller inte ensamma.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: som i dag",
-                    "text": "Värsta uppmätta tid på utvecklingsdatorn fortsätter att fälla. Kontrollen faller då och då utan att något är fel, och säger inget om lägsta dator."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Budgeten väntar på triangelmockupen. Sexkärnig processor, mäts bara här. Arbete räknas, inte tid"
         },
         {
           "id": "HOLD-05",
@@ -626,46 +381,12 @@
         {
           "id": "Q-12",
           "title": "Hur fort ska hjälten röra sig, och hur ska den stanna?",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-25T19:20:26.304Z",
+          "done": "2026-11-30T21:13:53.335Z",
           "after": "S13",
-          "decision": {
-            "summary": "Gången är specificerad och byggs nu. Två saker märker du som spelare och avgör därför själv. Bygget görs först med de rekommenderade valen, och båda är lätta att ändra efteråt när du har sett figuren röra sig.",
-            "questions": [
-              {
-                "id": "G-fart",
-                "text": "Hur fort ska hjälten röra sig?",
-                "note": "I dag rör sig hjälten 5 meter per sekund. För en figur på 1,80 meter med de här benen är det löpning, inte gång.",
-                "options": [
-                  {
-                    "label": "Behåll 5 meter per sekund, löpning",
-                    "text": "Hjälten springer, med cirka 3,8 steg per sekund. Kartan korsas lika fort som i dag.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Sänk till cirka 3 meter per sekund",
-                    "text": "Lugnare, närmare takten till fots i Albion. Allt tar längre tid att nå, och farten är också en balansfråga."
-                  }
-                ]
-              },
-              {
-                "id": "G-stopp",
-                "text": "Hur ska hjälten stanna?",
-                "options": [
-                  {
-                    "label": "Tvärt, med ett sista steg som sätter sig",
-                    "text": "Hjälten stannar där servern stannar den, och kroppen fångar upp farten med ett kort avslutande steg. Rappt, som i Albion.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Bromsar in under cirka 0,2 sekunder",
-                    "text": "Mjukare för ögat, men hjälten glider då en liten bit efter att du har släppt."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Godkänt som byggt: 5 meter per sekund och tvärt stopp"
         },
         {
           "id": "S14",
@@ -679,31 +400,12 @@
         {
           "id": "Q-13",
           "title": "Hur ska man attackera? (Jämförelsen av två metoder: struken)",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-25T20:17:22.417Z",
+          "done": "2026-11-30T21:13:53.410Z",
           "after": "S14",
-          "decision": {
-            "summary": "Du har strukit jämförelsen mellan två animationsmetoder: attacken görs en gång, som ställningar i data. Kvar att avgöra är hur man attackerar. Bygget görs först med det rekommenderade valet.",
-            "questions": [
-              {
-                "id": "A-styrning",
-                "text": "Hur ska man attackera?",
-                "note": "I dag startas platshållaren med tangenten Q mot pekaren.",
-                "options": [
-                  {
-                    "label": "Tangent mot pekaren, ett hugg per tryck",
-                    "text": "Du trycker Q och hjälten hugger mot platsen där pekaren är. Fungerar utan att ett mål är valt. Tangenten kan bytas senare.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Klicka på fienden, som i Albion",
-                    "text": "Du klickar på fienden; hjälten går fram och hugger om och om igen tills du gör något annat. Kräver målval och automatisk attack, alltså mer att bygga."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Godkänt som byggt: tangent mot pekaren"
         },
         {
           "id": "S15",
@@ -717,63 +419,12 @@
         {
           "id": "Q-14",
           "title": "Träffkänsla: dockans död, blindtest, ljud",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-26T21:06:15.571Z",
+          "done": "2026-11-30T21:13:53.486Z",
           "after": "S15",
-          "decision": {
-            "summary": "Nästa steg är träffkänsla: ljud, partiklar, kort frysning, kameraskakning, knuff och att dockan faller. Tre val är dina. Bygget görs först med de rekommenderade svaren, och du kan ändra efteråt.",
-            "questions": [
-              {
-                "id": "A-dockan",
-                "text": "Vad gör träningsdockan när hälsan är slut?",
-                "note": "I dag tar hälsan aldrig slut: den fylls på 2 sekunder efter senaste träffen.",
-                "options": [
-                  {
-                    "label": "Viker sig, ligger, reser sig",
-                    "text": "Dockan viker sig åt det håll hugget kom från, ligger i två sekunder och reser sig med full hälsa. Den faller på tre hugg. Ger dig en första död att titta på.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Står kvar som nu",
-                    "text": "Dockan står alltid kvar och blinkar bara. Ingen död visas förrän det finns riktiga fiender."
-                  }
-                ]
-              },
-              {
-                "id": "B-blindtest",
-                "text": "Ska två modeller och du rangordna tre varianter av träffen blint?",
-                "note": "Det är provet du bad om tidigare: är Fable värd att använda som domare vid de stora kontrollpunkterna?",
-                "options": [
-                  {
-                    "label": "Ja, efter att du har provat bygget",
-                    "text": "Tre varianter (krispigare, mellan, mjukare) spelas in. Opus och Fable rangordnar var för sig utan att veta vilken som är vilken, sedan du. Du väljer samtidigt vilken träff du gillar.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Nej, stryk provet",
-                    "text": "Bara mellanvarianten byggs. Fable används då inte som domare framöver."
-                  }
-                ]
-              },
-              {
-                "id": "C-ljud",
-                "text": "Var ska de första ljuden komma ifrån?",
-                "note": "Inget laddas ner och inget tas från andra spel.",
-                "options": [
-                  {
-                    "label": "Datorn gör dem nu",
-                    "text": "Tillfälliga ljud av brus och toner, tydligt märkta som tillfälliga. En egen inspelning kan ersätta vilket som helst av dem senare genom att lägga dit en fil.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "Vänta på dina inspelningar",
-                    "text": "Spelet är tyst tills du har spelat in egna ljud, till exempel ett slag mot en kudde."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Godkänt som byggt. Din rangordning av A, B och C i bygget återstår"
         },
         {
           "id": "ARCH-16",
@@ -788,71 +439,12 @@
         {
           "id": "Q-15",
           "title": "Ditt val: energi, gående docka och hur väntetiden på Bash syns",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-27T01:41:02.515Z",
+          "done": "2026-11-30T21:13:53.554Z",
           "after": "ARCH-16",
-          "decision": {
-            "summary": "Steg 1.6 lägger till två attacker och en förmåga (Pommel Bash). Tre val påverkar vad som byggs. Projektledaren bygger tills vidare efter de rekommenderade svaren; säg till om du vill ha det annorlunda.",
-            "questions": [
-              {
-                "id": "energi",
-                "text": "Pommel Bash är tänkt att kosta energi. Det finns ingen energi och ingen mätare att se den i än. Ska energin byggas nu?",
-                "note": "Väntetiden på 10 sekunder mellan två Bash byggs i båda fallen.",
-                "options": [
-                  {
-                    "label": "A: inte nu",
-                    "text": "Bash har bara sin väntetid. Energin kommer tillsammans med mätarna på skärmen (steg 2.3). Inget som byggs nu går förlorat.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: nu, osynlig",
-                    "text": "Energin byggs nu men syns inte förrän mätarna finns. Svår att bedöma utan att se den."
-                  }
-                ]
-              },
-              {
-                "id": "docka",
-                "text": "För att du ska kunna se att Bash bedövar måste en docka röra sig. Ska det finnas en andra träningsdocka som går fram och tillbaka?",
-                "note": "Dockan går 6 meter i gångtakt och stannar upp när den bedövas.",
-                "options": [
-                  {
-                    "label": "A: ja, en andra docka",
-                    "text": "En ny docka går fram och tillbaka. Den första står kvar som i dag, så alla mätningar på den gäller fortfarande.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: den enda dockan går",
-                    "text": "Dockan du redan har börjar gå. Då blir de vanliga huggen svårare att prova på ett stilla mål."
-                  },
-                  {
-                    "label": "C: ingen gående docka",
-                    "text": "Bedövningen byggs men går inte att se förrän det finns fiender som rör sig."
-                  }
-                ]
-              },
-              {
-                "id": "vantetid",
-                "text": "Innan mätarna på skärmen finns: hur ska du se att Pommel Bash inte är redo än?",
-                "note": "Mätarna på skärmen byggs i steg 2.3 och ersätter då det här.",
-                "options": [
-                  {
-                    "label": "A: stapel och dovt klick",
-                    "text": "En tunn stapel under hjälten fylls på medan du väntar, och ett dovt klick hörs om du trycker för tidigt.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: bara dovt klick",
-                    "text": "Inget syns, men ett dovt klick hörs om du trycker för tidigt."
-                  },
-                  {
-                    "label": "C: ingenting",
-                    "text": "Inget syns eller hörs. Trycker du för tidigt händer ingenting."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Godkänt som byggt: ingen energi än, en gående docka, stapel och klick"
         },
         {
           "id": "MOV-1",
@@ -887,35 +479,12 @@
         {
           "id": "Q-16",
           "title": "Ditt val: utfallet går igenom dockan när hjälten står nära",
-          "status": "owner",
+          "status": "done",
           "role": "project-manager",
           "started": "2026-11-27T04:54:53.286Z",
+          "done": "2026-11-30T21:13:53.620Z",
           "after": "MOV-3",
-          "decision": {
-            "summary": "Utfallet (E) ser fel ut när hjälten står nära målet: klingan går rakt igenom dockan och ut på andra sidan, och hjältens överkropp hamnar över dockan. På avstånd stannar klingan vid dockans yta. Projektledaren har lämnat det som det är tills du valt.",
-            "questions": [
-              {
-                "id": "utfall-nara",
-                "text": "Vad ska hända när utfallet görs nära målet?",
-                "note": "Träffen och skadan är rätt i alla tre fallen. Det gäller bara hur det ser ut, utom i val C.",
-                "options": [
-                  {
-                    "label": "A: lämna tills vidare",
-                    "text": "Inget ändras nu. Hjälten och dockan är enkla provfigurer, och frågan tas om när de riktiga modellerna finns.",
-                    "recommended": true
-                  },
-                  {
-                    "label": "B: kortare stöt nära målet",
-                    "text": "Armen sträcks mindre när målet är nära, så att spetsen stannar vid ytan. Det kräver ny kod för bilden av utfallet."
-                  },
-                  {
-                    "label": "C: utfallet stannar längre ifrån",
-                    "text": "Hjälten stannar en bit från målet. Det ändrar en regel och hur långt utfallet når, alltså även balansen."
-                  }
-                ]
-              }
-            ]
-          }
+          "result": "Ditt svar: lämnas tills de riktiga modellerna finns"
         },
         {
           "id": "MOV-4",
