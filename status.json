@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-11-30T23:39:51Z",
+    "updated":  "2026-11-30T23:50:22Z",
     "projects":  [
                      "Clicker Land",
                      "Coach Helper",
@@ -111,16 +111,6 @@
                         "since":  "2026-11-30T21:14:01Z",
                         "agent":  "pm",
                         "model":  "claude/claude-fable-5-2",
-                        "effort":  "default"
-                    },
-                    {
-                        "role":  "implementer",
-                        "project":  "Copperglade",
-                        "state":  "working",
-                        "note":  "ZOOM-01: narmaste zoom 130",
-                        "since":  "2026-11-30T23:39:51Z",
-                        "agent":  "zoom01",
-                        "model":  "claude/claude-sonnet-5-5",
                         "effort":  "default"
                     }
                 ]
