@@ -305,7 +305,7 @@ body.rm .content{max-width:1120px;margin:0 auto;padding-block:28px 40px;gap:28px
 
 <div class="suite">
   <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <b>Sales AI</b><span class="app">AI Benja</span><span class="chip" title="Inte en officiell Microsoft-produkt. Kund, dokument, priser och alla kopplingar är simulerade.">Simulerad demo</span>
+  <b>Sales AI</b><span class="app">AI Benja</span><span class="chip" id="chip"></span>
   <span class="me" title="Du agerar säljare, tekniker och godkännare i demon">DU</span>
 </div>
 <div class="note">Konceptdemo för intern utvärdering. Det här är inte en officiell Microsoft-produkt. Kund, dokument, priser och alla kopplingar till Outlook, SharePoint, Power Automate och Teams är simulerade – inget skickas eller sparas någonstans.</div>
@@ -624,25 +624,15 @@ demo(){const k=S.slide,sl=SL[k],pend=!!S.wait&&sl.wait===S.wait&&!S.stopped,D=do
   <div class="sfoot"><span>${sl.foot}</span><span>${pend?'<b style="color:var(--wait)">Ett beslut krävs för att gå vidare</b>':k<6&&!S.stopped?'Nästa: →':''}</span></div></div>`},
 
 roadmap(){const P=[
- ['done','ok','Fungerar','Mejl till SharePoint','Kundens mejl och bilagor läggs upp i SharePoint.'],
- ['done','info','Fungerar · utvecklas','Summering av tekniska specifikationer','En agent sammanfattar kundens tekniska specifikationer.'],
- ['done','ok','Fungerar','Jämförelse mot befintliga produkter','Specifikationen jämförs mot våra befintliga produkter.'],
- ['later','','Kvar','Kommersiell analys','Pris, ledtid och risk räknas fram.'],
- ['later','','Kvar','Offertutkast','Ett utkast skapas av godkända uppgifter.'],
- ['later','','Kvar','Automatik och godkännanden','Flödet startar själv och stannar för beslut.']];
- const F=[
- ['A1','Kravintag','Läser kundens dokument och tar fram kraven. Flaggar det som är oklart eller saknas.','Summerar tekniska specifikationer. Kan utvecklas vidare.','info','Fungerar · utvecklas vidare'],
- ['A2','Dokumentation','Håller ordning i projektmappen. Sparar original, kravregister, revisioner och beslut.','Mejl och bilagor läggs upp i SharePoint.','ok','Fungerar delvis'],
- ['A3','Teknik','Jämför kraven med våra produkter och visar vad som uppfylls, avviker eller saknas.','Jämför specifikationen mot befintliga produkter.','ok','Fungerar'],
- ['A4','Kommersiell analys','Räknar pris, ledtid och risk på det tekniska underlag som godkänts.','','','Kvar'],
- ['A5','Offert','Skriver ett offertutkast med enbart godkända uppgifter.','','','Kvar']];
- return `<div class="rmh"><h2>AI Benja: från kundförfrågan till offert</h2><p>Tre steg fungerar redan. De körs manuellt och utan AI-krediter.</p></div>
- <div><div class="rmk">Roadmap: vad som fungerar i dag och vad som är kvar</div><div class="phases six">${P.map(p=>`<div class="phase ${p[0]}"><i>${p[0]==='done'?'✓':''}</i>${pill(p[1],p[2])}<h3>${p[3]}</h3><p>${p[4]}</p></div>`).join('')}</div></div>
- <div><div class="rmk">Funktionerna: vad de ska göra och vad som fungerar i dag</div>
-  <div class="fnpl"><b>PL – Projektledare</b><span>Ska hålla ihop förfrågan från start till mål: starta rätt funktion i rätt ordning och stanna när en person ska besluta. Kvar att bygga. I dag startas varje steg manuellt.</span></div>
-  <div class="fns">${F.map(f=>`<div class="fn ${f[3]?'':'todo'}"><span class="c">${f[0]}</span><h3>${f[1]}</h3>${pill(f[4],f[5])}<dl><div><dt>Ska göra</dt><dd class="n">${f[2]}</dd></div><div><dt>Fungerar i dag</dt><dd>${f[3]||'Inte påbörjat'}</dd></div></dl></div>`).join('')}</div></div>
- <div class="panel"><div class="ph">Vad det ger Sälj när hela flödet är på plats</div><div class="pb" style="font-size:15.5px"><ul class="blist" style="gap:8px"><li><b>Mindre administration</b> per förfrågan. Dokument sorteras och krav sammanställs åt säljaren.</li><li><b>Risker syns före offert.</b> Tekniska avvikelser och för långa ledtider flaggas tidigt.</li><li><b>Varje beslut går att spåra</b> till vem som godkände och till kundens egna dokument.</li></ul></div></div>
- <div class="rmcta"><button class="btn pri" data-act="view" data-v="demo">Visa demon av målbilden</button><span>Demon är simulerad och inte en Microsoft-produkt. Den visar hur hela flödet är tänkt. Stegen märkta Kvar har ingen tidplan ännu.</span></div>`},
+ ['Email to SharePoint','The customer’s email and attachments are stored in SharePoint.'],
+ ['Technical specification summary','An agent summarises the customer’s technical specifications.'],
+ ['Comparison with existing products','The specification is compared with our existing products.'],
+ ['Commercial analysis','Price, lead time and risk are calculated.'],
+ ['Quotation draft','A draft is created from approved data.'],
+ ['Automation and approvals','The flow starts by itself and pauses for decisions.']];
+ return `<div class="rmh" lang="en"><h2>AI Benja: from customer request to quotation</h2><p>All six steps work as a proof of concept.</p></div>
+ <div lang="en"><div class="rmk">Roadmap: proof of concept status</div><div class="phases six">${P.map(p=>`<div class="phase done"><i>✓</i>${pill('ok','POC · Works')}<h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></div>
+ <div class="rmcta" lang="en"><button class="btn pri" data-act="view" data-v="demo">Open the demo</button><span>The demo is simulated and not a Microsoft product. It is in Swedish.</span></div>`},
 
 oversikt(){const st=status(),ms=missing(),rk=risks(),n=ms.length+rk.length,end=S.ip>=FLOW.length;
  const hero=S.stopped?['err','Avbruten','Projektet är avbrutet','reset','Starta om']
@@ -782,6 +772,7 @@ function render(){
   <button class="btn pri" data-act="next" ${S.stopped||S.slide>=6||pend?'disabled':''} aria-label="Nästa">→</button>
   <button class="btn sub" data-act="reset">Starta om</button>`;
  document.body.classList.toggle('rm',S.view==='roadmap');
+ const rm=S.view==='roadmap',ch=$('chip');ch.textContent=rm?'Proof of concept':'Simulerad demo';ch.title=rm?'':'Inte en officiell Microsoft-produkt. Kund, dokument, priser och alla kopplingar är simulerade.';
  $('content').innerHTML=VIEW[S.view]();
  $('ov').innerHTML=S.pv?preview(S.pv):'';
 }
