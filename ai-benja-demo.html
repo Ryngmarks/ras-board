@@ -627,12 +627,12 @@ roadmap(){const P=[
  ['Email to SharePoint','The customer’s email and attachments are stored in SharePoint.'],
  ['Technical specification summary','An agent summarises the customer’s technical specifications.'],
  ['Comparison with existing products','The specification is compared with our existing products.'],
- ['Commercial analysis','Price, lead time and risk are calculated.'],
- ['Quotation draft','A draft is created from approved data.'],
- ['Automation and approvals','The flow starts by itself and pauses for decisions.']];
- return `<div class="rmh" lang="en"><h2>AI Benja: from customer request to quotation</h2><p>All six steps work as a proof of concept.</p></div>
- <div lang="en"><div class="rmk">Roadmap: proof of concept status</div><div class="phases six">${P.map(p=>`<div class="phase done"><i>✓</i>${pill('ok','POC · Works')}<h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></div>
- <div class="rmcta" lang="en"><button class="btn pri" data-act="view" data-v="demo">Open the demo</button><span>The demo is simulated and not a Microsoft product. It is in Swedish.</span></div>`},
+ ['Commercial analysis','Price, lead time and risk would be calculated.'],
+ ['Quotation draft','A draft would be created from approved data.'],
+ ['Automation and approvals','The flow would start by itself and pause for decisions.']];
+ return `<div class="rmh" lang="en"><h2>AI Benja: from customer request to quotation</h2><p>Three steps work as a proof of concept, run manually and without AI credits. Three possible next steps are not built yet.</p></div>
+ <div lang="en"><div class="rmk">Roadmap: what works today and what could come next</div><div class="phases six">${P.map((p,i)=>i<3?`<div class="phase done"><i>✓</i>${pill('ok','POC · Works')}<h3>${p[0]}</h3><p>${p[1]}</p></div>`:`<div class="phase later"><i></i>${pill('','Possible · Not built')}<h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></div>
+ <div class="rmcta" lang="en"><button class="btn pri" data-act="view" data-v="demo">Open the demo</button><span>The demo is simulated and shows the full intended flow, including the steps not built yet. It is in Swedish and not a Microsoft product.</span></div>`},
 
 oversikt(){const st=status(),ms=missing(),rk=risks(),n=ms.length+rk.length,end=S.ip>=FLOW.length;
  const hero=S.stopped?['err','Avbruten','Projektet är avbrutet','reset','Starta om']
