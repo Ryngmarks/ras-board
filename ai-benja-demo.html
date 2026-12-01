@@ -776,7 +776,7 @@ function render(){
  const end=S.ip>=FLOW.length,st=status(),can=!S.wait&&!S.stopped&&!end;
  const pend=!!S.wait&&SL[S.slide].wait===S.wait;
  $('cmd').innerHTML=`<button class="btn sub" data-act="view" data-v="roadmap">‹ Roadmap</button>
-  ${[['demo','Presentation'],['sharepoint','Dokument'],['flode','Flöde'],['inforande','Införande']].map(t=>`<button class="btn sub tab" data-act="view" data-v="${t[0]}" aria-pressed="${S.view===t[0]}">${t[1]}</button>`).join('')}
+  ${[['demo','Presentation'],['sharepoint','Dokument']].map(t=>`<button class="btn sub tab" data-act="view" data-v="${t[0]}" aria-pressed="${S.view===t[0]}">${t[1]}</button>`).join('')}
   <span class="sp kh">Stega med piltangenterna</span>
   <button class="btn" data-act="back" ${H.length?'':'disabled'} aria-label="Föregående">←</button>
   <button class="btn pri" data-act="next" ${S.stopped||S.slide>=6||pend?'disabled':''} aria-label="Nästa">→</button>
