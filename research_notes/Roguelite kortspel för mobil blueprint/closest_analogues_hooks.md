@@ -79,3 +79,46 @@ Method note: all findings come from web-search result summaries (page fetching i
 
 ### Marvel Snap (search 18)
 - GDC 2023 "Designing 'MARVEL SNAP'" (Ben Brode): three-minute battles, locations, doubling cube from backgammon; "little victories"; avg words on a card: Hearthstone 9, Snap 11; reward players in defeat; complexity vs depth — https://www.gdcvault.com/play/1029024/ ; https://mobilegamer.biz/second-dinners-ben-brode-reveals-marvel-snaps-recipe-for-success-literally/ ; https://www.youtube.com/watch?v=HjhsY2Zuo-c
+
+(Search count: 27 of 40)
+
+### PoC structure (search 19) — Riot support pages
+- Champion Fragments are champion-specific; Stars cost 10 / 20 / 40 fragments for 1 / 2 / 3 stars; each star unlocks a stronger Star Power — https://support.riotgames.com/en-us/legends-of-runeterra/gameplay/champion-levels-and-stars-the-path-of-champions ; https://support.riotgames.com/zh-cn/legends-of-runeterra/gameplay/champion-fragments-the-path-of-champions
+- Fragments mostly from Cosmic Vaults (daily/weekly quests, Legend Level, campaign/world adventure completion, chapter quests) — same
+- Relics = equippable items with stats and passives; Champion Level (XP from adventures) grants deck upgrades, items, relic slots — https://support.riotgames.com/en-us/legends-of-runeterra/gameplay/guide-to-the-path-of-champions
+- Legend Level = account-wide progression via Legend Points (first-time adventure clears, quests); support page says max 30, wiki lists more (support page may be outdated) — https://support.riotgames.com/en-us/legends-of-runeterra/gameplay/legend-level-the-path-of-champions ; https://wiki.leagueoflegends.com/en-us/LoR:Progression
+- Two adventure types: World Adventures and Champion Campaigns — support guide
+- Fan wishlist (Riwan, May 2022): loves mode after hundreds of hours; asks for less grind for advanced players — https://riwan.substack.com/p/lor-tpoc-wishlist-220524?s=w
+
+### Zukowski (search 23, howtomarketagame.com only)
+- "Leftover research from 2025" (15 Dec 2025): 10 roguelike deckbuilders hit 1,000 reviews in 2025 = 4.87% success rate; argues the genre is unfairly singled out as oversaturated — https://howtomarketagame.com/2025/12/15/leftover-research-from-2025/
+- "90% of your success depends on you having a good game that is in a genre that everyone is interested in"; "customers will be comparing your game to the number 1 game in your game's genre"; state genre + hook up front, show what players DO; prototype cheap first — https://howtomarketagame.com/2022/08/30/4-myths-about-looking-at-the-market-to-determine-what-type-of-game-to-make/ ; https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
+- Other blogs: best Spire-likes add "a unique mechanical hook that fundamentally changes how you approach each run"; "roguelike deckbuilder" became a clickbait tag — https://choostgames.com/blog/games-like-slay-the-spire/ ; https://shrunkenshrine.com/2022/11/27/roguelike-deck-building-games-a-chronological-exploration/
+
+### LocalThunk (search 21)
+- Balatro: "indie take on solitaire with a poker coat of paint"; inspired by Big Two (Cantonese shedding game) + Luck Be a Landlord (roguelike without an enemy, chase a score); does not play poker; poker terminology (blinds, antes, chips) used for cohesion and because people are more willing to engage with familiar terms; Jokers added when early iteration felt lacking; Balatro was the first deckbuilder he ever played — https://rogueliker.com/balatro-interview/ ; https://www.pcgamer.com/i-dont-play-poker-at-all-says-solo-developer-who-made-the-poker-roguelike-i-cant-stop-playing/ ; https://www.gamedeveloper.com/business/localthunk-knew-balatro-needed-to-draw-players-in-with-poker ; https://80.lv/articles/developer-of-poker-deckbuilder-doesn-t-play-poker
+
+### Slay the Spire (search 22)
+- GDC 2019 "Slay the Spire: Metrics Driven Design and Balance" (Anthony Giovannetti) — https://www.gdcvault.com/play/1025731/-Slay-the-Spire-Metrics
+- Intent system was not in original design; several systems tried before it — https://justingarydesign.substack.com/p/anthony-giovannetti-crafting-slay
+
+### Jonas Tyroller / GMTK (search 24)
+- GMTK (Mark Brown) "How to find amazing game ideas": Tyroller prefers "appeal" over hooks; Thronefall came from fantasy of building/defending a small kingdom — https://gmtk.substack.com/p/how-to-find-amazing-game-ideas
+- Tyroller on X (Oct 2025): "what I mean with hook are specifically mechanics"; "Your game doesn't need mechanics that set it apart"; four pillars fun, appeal, scope, monetisation — https://x.com/JonasTyroller/status/1975865203263996399 ; https://opgamemarketing.substack.com/p/the-indie-survival-guide-to-game
+- Thronefall team spent ~1 month on a card-game version, then scrapped it; prototype for fun + appeal + scope — https://newsletter.pragmaticengineer.com/p/thronefall
+
+### Ryan Clark / Brace Yourself (search 25)
+- BYG publishing wants games "hooky and unique in some way, replayable and deep, in a genre that has a reasonably sized player base" — https://www.gamedeveloper.com/business/brace-yourself-games-transitions-to-indie-game-publishing
+- Secondary: a hook should be unexpected and something players actually want — https://www.valadria.com/making-games-that-pay-the-bills/
+
+### Ball x Pit (search 26)
+- Kenny Sun / Devolver; launched 15 Oct 2025 (PS5, Xbox, Switch, PC; Game Pass), Switch 2 on 28 Oct; 400K by late Oct; 1M announced 2 Dec 2025; three free updates in 2026 — https://www.gematsu.com/2025/12/ball-x-pit-sales-top-one-million-three-free-content-updates-set-for-2026 ; https://www.gamespot.com/articles/ball-x-pit-hits-1-million-copies-sold-and-will-roll-out-three-free-updates-next-year/1100-6536655/ ; https://cogconnected.com/2025/12/ball-x-pit-has-sold-1-million-copies-and-is-releasing-three-free-updates-next-year/
+
+### Balatro-likes 2026 (search 27)
+- Dice A Million (dice; PC Gamer March 2026 "like Balatro on steroids") — https://www.pcgamer.com/games/roguelike/this-dice-rolling-roguelite-is-like-balatro-on-steroids-and-its-bosses-are-pure-evil/
+- Beyond Words (Scrabble roguelike, 9 Apr 2026, "Balatro meets Scrabble") — https://en.wikipedia.org/wiki/Beyond_Words_(video_game)
+- CloverPit 100K+ wishlists after announcement — https://en.wikipedia.org/wiki/CloverPit
+- Pool of Madness (billiards + Lovecraft) — https://www.notebookcheck.net/New-game-is-like-Balatro-but-with-billiards-and-Lovecraftian-horror-out-today-on-Steam.1449031.0.html
+- Die in the Dungeon, Gambonanza (chess) listed — https://www.gamespot.com/gallery/best-games-like-balatro/2900-7117/
+- ForgeTax $2.99, 53% positive — https://balatrohq.com/guides/games-like-balatro/
+- "I tried every Balatro-like game I could find in Next Fest AGAIN" (June 2025) — https://nosmallgames.com/2025/06/i-tried-every-balatro-like-game-i-could-find-in-steam-next-fest-again/

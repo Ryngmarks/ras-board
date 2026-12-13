@@ -36,3 +36,18 @@ WORKING DRAFT — being filled in as searches complete (status 13 December 2026)
 - Epic MegaGrants 2026: two windows (12 Jan–20 Mar; 29 Jun–4 Sep 2026); 2,100+ projects funded since start.
 - Google Indie Games Fund: 2026 edition found only for Sub-Saharan Africa (USD 1M, 10 studios, USD 50k–200k).
 - Outersloth: USD 50k–2M; 50% of revenue until recoup then 15%; 7-year term; deals with 1.4% of applicants; USD 19.16M in 24 games.
+
+## 5. Platform deals (draft, searches 21-24)
+- Apple Arcade: only 2024 reporting found (MobileGamer.biz): late payments, falling upfront fees and bonus pool. No 2025-2026 update found.
+- Netflix: delisted ~20-22 indie games around 14-15 July 2025; priorities now kids, narrative, party/puzzle, mainstream; closing Night School and Moonloot (2026).
+- Epic Games Store: 0% on first USD 1M per app per year from June 2025, then 88/12; threshold resets each 1 January from 2026.
+- Game Pass: deals confidential; one report says new third-party deals paused in 2026 (single source). Indie Pass launched April 2026 at USD 6.99/month.
+
+## 6. Crowdfunding (draft, searches 25-26)
+- ICO Partners 2025: 443 funded video game campaigns (-4%), USD 26M raised (flat), 55 over USD 100k, 11 over USD 500k. All-time success rate ~32% (17,000 campaigns since 2009).
+- Examples: Nif Nif (Aug-Sep 2024) HKD 119,281 from 215 backers on HKD 100,000 goal; Roguebook (2019) EUR 66,810 / 2,706 backers on EUR 60,000 goal; One Step From Eden USD 70,000 / 2,325 backers; DeckRX (2021) EUR 10,819 / 293 backers.
+
+## 7. Cost items (draft, searches 27-28)
+- Game UI: one screen USD 250-900; 10-15 screen menu flow USD 2,500-8,000; UI art pass over wireframes USD 1,000-3,500; freelancers USD 25-85/h (h-idris.com, cobwebgames.com).
+- Spine: rig USD 300-1,200 per character; full rigged set of 8-12 states USD 2,500-7,000; Fiverr from USD 10-35 per animation; freelance animator USD 25-100/h.
+- VFX: stylized 2D effect USD 80-400 (Sunstrike); USD 200-800 per 2D/particle effect (Whimsy Games).
