@@ -12,8 +12,9 @@
 - **Konceptet är den största risken.** De spel som legat närmast "kortspelsregler i en run" har sålt sämst i genren (723–1 592 Steam-recensioner), medan succéerna har byggt om stridens form. Hearthstones egna sololägen var gratis, och Legends of Runeterras Path of Champions är fortfarande gratis på samma telefoner.
 - **Efterfrågan finns ändå.** Tio oberoende forumtrådar och recensionssidor efterfrågar ett solo-roguelike med Hearthstone-lik strid, och ingen av dem nämner ett premiumspel för mobil som fyller platsen (spelarröster). Att just din produkt efterfrågas är en slutsats, inte ett belagt faktum.
 - **Designsvaret** är 6–10 strider på 3–4 minuter per run, en run på 20–30 minuter, fiender med synlig plan, belöningar som tydligt styr bygget och ingen köpt eller grindad styrka (vår bedömning, byggd på analogierna i avsnitt 2 och 5).
+- **Ett konkret basförslag** finns i avsnitt 6. Fienden spelar en öppen kö med kort som du kan kapa; det du stjäl försvarar dig i striden och blir din lek efteråt.
 - **Omfattning:** två klasser och 150–180 kort räcker för en offentlig demo, 3–4 klasser och 250–350 kort för 1.0 (vår modell).
-- **Tid och pengar:** arbetstid är budgeten. Jämförbara spel tog ungefär två till fyra år för en till två personer. Inget jämförbart spel har en offentlig budget, så alla totalsummor i avsnitt 9 är vår modell.
+- **Tid och pengar:** arbetstid är budgeten. Jämförbara spel tog ungefär två till fyra år för en till två personer. Inget jämförbart spel har en offentlig budget, så alla totalsummor i avsnitt 10 är vår modell.
 - **Det som inte gick att belägga:** konverteringsgrad för upplåsningsköp i genren, budgetar för jämförbara spel, spelarbeteende i Hearthstones sololägen, genrespecifik retention på mobil och effekten av AI-kodverktyg på tidsplanen.
 
 **Fyra rekommendationer**
@@ -122,7 +123,7 @@ Betygen (1–5) är vår bedömning utifrån underlaget. "Vikt" avser betydelse 
 | 2 | Byggstyrning och synergier: belöningar som låter spelaren forma och "knäcka" leken | Måste vara utmärkt | 5 | 4 | Mega Crit bygger medvetet för starka kombinationer; Rumble Run föll på att bygget inte gick att styra ([HSTD](https://www.hearthstonetopdecks.com/the-lazy-adventures-of-rikkar-what-went-wrong-with-rumble-run/)). |
 | 3 | Läsbarhet och touchkontroll på telefon | Måste vara utmärkt | 5 | 3 | Slay the Spires mobilversion kritiserades för "nästan oläsligt liten" korttext och oavsiktliga drag ([App Store](https://apps.apple.com/us/app/slay-the-spire/id1491530147)); Monster Trains staplade enheter blir "oläsliga" på iPhone. |
 | 4 | Rättvis slump och synlig fiendeplan | Måste vara utmärkt | 5 | 3 | Vanligaste skälet att sluta i urvalet (10 källor); Wildfrost låg på ca 60 % vid släppet av just detta skäl. |
-| 5 | Spara och återuppta exakt, stabilitet | Måste vara utmärkt | 5 | 2 | Förlorade runs ger de argaste recensionerna; billigt om regelkärnan sparar efter varje kommando (avsnitt 8). |
+| 5 | Spara och återuppta exakt, stabilitet | Måste vara utmärkt | 5 | 2 | Förlorade runs ger de argaste recensionerna; billigt om regelkärnan sparar efter varje kommando (avsnitt 9). |
 | 6 | Variation i fiender, bossar och händelser | Ska vara bra nog vid släpp, växa sedan | 4 | 4 | Upprepning är lika vanligt som slump bland skälen att sluta; Dungeon Run hade 48 bossar för 8 platser ([HearthPwn](https://www.hearthpwn.com/guides/4134-the-definitive-guide-to-hearthstones-dungeon-run)). |
 | 7 | Svårighetskurva och svårighetsstege | Ska vara bra nog, justeras med data | 4 | 3 | Wildfrost och Balatro sänkte svårigheten efter släpp; stegen är spelets långa svans (Covenant). |
 | 8 | Tempo: animationshastighet, hoppa över, snabb omstart | Ska vara bra nog | 4 | 2 | Fast Mode halverar rapporterad run-tid; Roguebook kritiseras för animationer som inte går att hoppa över. |
@@ -176,13 +177,254 @@ Mönstret i historikerna är många billiga försök. Wildfrost och Cobalt Core 
 
 ### Övriga designval
 
-- **Bräde och hand:** 4–5 platser per sida och 4–6 kort i handen på telefon (vår uppskattning utifrån skärmmåtten i avsnitt 7).
+- **Bräde och hand:** 4–5 platser per sida och 4–6 kort i handen på telefon (vår uppskattning utifrån skärmmåtten i avsnitt 8).
 - **Skyddsräcken mot orättvis slump:** begränsade pooler tidigt, garantier efter otur och svåra bossar senare i ordningen. Blizzard balanserade Dungeon Run genom att flytta hårda bossar bakåt ([GamesRadar](https://www.gamesradar.com/delving-into-the-design-decisions-behind-the-dungeon-runs-of-hearthstones-kobolds-catacombs/)).
 - **Meta-progression:** snabba upplåsningar av nya val, gärna med lite berättelse, vinststatistik per klass och ett val att låsa upp allt. Inga permanenta stat-bonusar.
 - **Vinstandel:** 10–25 % på grundnivån för spelare som lär sig är vår arbetshypotes; ingen designer har angett ett mål.
 - **Juridik:** regler och mekanik går inte att skydda, men uttryck och utseende gör det. Blizzard vann mot en Hearthstone-klon ([Engadget](https://www.engadget.com/2014/11/11/blizzard-wins-lawsuit-and-shuts-down-hearthstone-clone/)). Undvik Hearthstones kortramar och varumärkesord som "Battlecry" och "Deathrattle". Källorna är sekundära och gäller USA och Kina; svensk och europeisk rätt är inte undersökt.
 
-## 6. Innehållsmängd
+## 6. Speldesign: så fungerar spelet
+
+**Basförslaget är ett kortspel med strider i Hearthstone-stil där fienden spelar med öppna kort och du kan kapa dem: en strid tar 4–5 turer och en run nio strider på 25–30 minuter.**
+
+Det här är ett konkret förslag att prototypa först, inte en färdigtestad lösning. Arbetsnamnet är Kapare och temat är en platshållare. Alla siffror är startvärden (vår bedömning) som ska justeras i speltester.
+
+### Konceptet i korthet
+
+**I en mening:** du ser fiendens nästa tre kort och kan kapa dem mitt i striden; det du stjäl försvarar dig nu och blir din lek sedan.
+
+Skärmbilden som ska sälja spelet är fiendens kö med tre öppna kort överst, fyra filer i mitten och en Kapa-knapp vid det främsta kortet. Ingen kan förväxla den med Hearthstone.
+
+Tre designpelare styr alla beslut:
+
+1. **Allt fienden gör syns i förväg.** Kön visar tre kort, pilar visar varje anfall och ledarens förmåga räknar ner.
+2. **Varje kapning är både försvar och lekbygge.** Det farligaste kortet i kön är ofta också det bästa bytet.
+3. **En strid är 4–5 turer och en akt ryms i en bussresa.** En akt tar 8–10 minuter och spelet sparar efter varje drag.
+
+| Problem med Hearthstone-strid i en run | Så löser basförslaget det |
+|---|---|
+| Striderna blir för långa | Fiendens kö är ändlig: 6–8 kort som spelas 1–2 per tur ger 4–5 turer. |
+| Döda första turer | Mana börjar på 3, du drar 2 kort per tur och Kapa ger ett meningsfullt drag redan tur 1. |
+| Osynlig eller svag motståndare | Fienden tänker inte, den spelar kön i ordning. Allt den ska göra står på skärmen. |
+| Brädövertag avgör tidigt | Striden slutar när kön och brädet är tomma, så ett avgjort läge släpas inte ut. Kön lägger de starkaste korten sist. |
+| Ingen spänning utan motspelare | Hjältens liv följer med hela runnen, och manan räcker inte till bygge, försvar och kapning samma tur. |
+
+### Striden: regler och turordning
+
+Striden behåller Hearthstones byggstenar, alltså växande mana, enheter med anfall och liv och en hjälte med liv. Skillnaden är att allt står i fyra filer mot en fiende som spelar en öppen kö. Fyra filer passar telefonens bredd med ungefär 85 punkter per plats.
+
+| Del | Regel och startvärde |
+|---|---|
+| Bräde | Fyra filer. Varje sida har en plats per fil. |
+| Mana | 3 första turen, +1 per tur, högst 8. Oanvänd mana går förlorad. |
+| Hand och lek | Startlek 12 kort. Starthand 4, dra 2 per tur, högst 6 i handen. Spelade kort blandas in igen när leken är slut. |
+| Hjälten | 40 liv som följer med hela runnen. |
+| Fiendens ledare | 12–20 liv i vanliga strider, 25–30 i elitstrider och 45–60 för bossar. |
+| Fiendens kö | 6–8 kort i vanliga strider. De tre första syns alltid, och kön visar hur många kort som spelas per tur. |
+| Dina anfall | Varje enhet anfaller en gång per tur mot valfri fiendeenhet. Ledaren kan bara anfallas genom en öppen fil, där fiendens plats mittemot är tom. |
+| Fiendens anfall | Varje fiendeenhet anfaller rakt fram: enheten mittemot, annars din hjälte. En pil visar mål och skada under hela din tur. |
+| Skada | Två enheter som möts skadar varandra samtidigt. |
+| Nya enheter | Kan inte anfalla samma tur som de spelas, utom med Snabb. |
+| Förflyttning | En gratis förflyttning per tur till en tom plats i grannfilen. |
+| Seger | Ledaren når 0 liv, eller kön och fiendens bräde är tomma. |
+| Förlust | Hjälten når 0 liv, och runnen är slut. |
+
+En tur går till så här:
+
+1. **Turstart.** Manan fylls på och du drar 2 kort.
+2. **Din tur, i valfri ordning.** Spela kort, kapa en gång, flytta en enhet och anfall.
+3. **Du avslutar turen.**
+4. **Fiendens enheter anfaller** rakt fram enligt pilarna.
+5. **Fienden spelar de främsta korten i kön.** En enhet ställs i den fil kortet anger, eller i närmaste lediga. Är alla platser fulla läggs kortet sist i kön.
+6. **Ledarens nedräkning tickar** ett steg, och förmågan utlöses vid noll.
+7. **Kön fylls på** så att tre kort syns, nya pilar visas och din nästa tur börjar.
+
+Eftersom nya fiendeenheter alltid väntar en tur innan de anfaller, ser du varje anfall en hel tur i förväg. Striden börjar med att fienden spelar sina första kort, så tur 1 har alltid något att svara på.
+
+### Twisten: Kapa
+
+Kapa är hjältens förmåga i alla klasser: för 2 mana tar du det främsta kortet i fiendens kö till din hand. Klasserna ändrar hur förmågan fungerar, men verbet är detsamma.
+
+- **Kostnad:** 2 mana, en gång per tur. Kortet kostar sedan sin vanliga mana att spela.
+- **Tunga och låsta kort:** tunga kort kostar 4 att kapa och har en viktikon. Låsta kort går inte att kapa och har en kedja. Bossar har flest låsta kort.
+- **Bytesram:** kapade kort får en egen ram och stannar hos dig resten av striden.
+- **Behåll ett byte:** efter en vunnen strid väljer du högst ett kapat kort som följer med i leken resten av runnen.
+- **Byte-effekter:** vissa fiendekort gör något redan när de kapas, till exempel ”Byte: få 1 mana”.
+- **Kortare strid:** varje kapat kort försvinner ur fiendens kö, så striden blir också kortare.
+
+Kapa bär spelet av fyra skäl:
+
+- **Varje tur ställer samma fråga på nytt:** ska manan gå till brädet, till försvaret eller till kön?
+- **Byggstyrningen blir större än i genren i övrigt.** Utöver ett av tre klasskort väljer du vilka fiendekort du tar med dig. Kartan visar vilken fiendetyp som väntar, så du kan välja väg efter vad du vill kapa.
+- **Samma kort gör två jobb.** Fiendens kort är också spelarens belöningar, vilket ungefär halverar behovet av illustrationer.
+- **Fienden förblir billig att bygga.** En kö i fast ordning kräver ingen AI som spelar som en människa.
+
+Två risker ska prövas tidigt. Kapa kan bli för stark eller för självklar; spakarna är kostnaden, gränsen på en gång per tur, tunga och låsta kort och att fiendekort saknar klassynergi. Kön kan också bli förutsägbar; därför blandas den vid stridens start, och poolen av fiendelekar ska vara 3–6 gånger större än det en run visar.
+
+### Skärmen på telefonen
+
+Skärmen läses uppifrån och ned i samma ordning som turen: vad fienden ska spela, vad den anfaller med och vad du kan svara med. I dokumentversionen finns en ritad skiss; zonerna är, uppifrån:
+
+1. **Topprad:** hjältens liv, dukater och var i runnen du är.
+2. **Fiendens kö och Kapa:** tre öppna kort; Kapa tar det främsta för 2 mana. Korten visar sin fil, kön hur många kort som spelas per tur.
+3. **Fiendens ledare:** liv och förmåga med nedräkning.
+4. **Fiendens rad:** pilar och markerade rutor visar vart varje anfall går och hur mycket skada det gör.
+5. **Din rad:** fyra filer; en tom plats släpper igenom anfallet.
+6. **Hjälte, mana och Avsluta tur:** knappen ligger nere till höger, nära tummen.
+7. **Handen:** upp till sex kort. Tryck förstorar, dra spelar och långtryck visar detaljer om allt på brädet.
+
+- **Stående läge först**, byggt för en 6,1-tums telefon på 393 × 852 punkter, med en bredare layout för PC.
+- **Fyra platser per sida** ger cirka 85 punkter per plats, väl över tryckytan på 44 punkter.
+- **Kort på brädet och i kön visar bara siffror och ikoner.** Ett tryck förstorar kortet med full regeltext.
+- **Skilda gester:** tryck granskar, dra spelar eller anfaller, långtryck visar detaljer och en avbrytzon stoppar ett påbörjat drag.
+- **Ångra** gäller senaste draget tills ett nytt kort dras eller fienden agerar, så att ett feltryck aldrig kostar en run.
+- **Tempo:** animationer i normal eller dubbel hastighet, och ett tryck hoppar över dem.
+- **Färg bär aldrig information ensam:** varje anfall visas med både pil och siffra.
+
+### Exempel: en tur
+
+Exemplet visar att varje tur är ett val mellan bräde, försvar och kö, och att rätt svar beror på läget i runnen. Korten finns beskrivna under Klasser, nyckelord och exempelkort.
+
+- **Läge:** akt 1, andra striden, mot Dimpatrullen. Tur 2, du har 4 mana och hjälten har 36 liv.
+- **Ditt bräde:** Däcksråtta (1/2) i fil 1.
+- **Fiendens bräde:** Dimvakt (2/3, Bred) i fil 2 och Harpunerare (3/1) i fil 4. Ledaren har 14 liv.
+- **Pilarna:** båda fiendeenheterna pekar på hjälten, eftersom dina platser i fil 2 och 4 är tomma. Det blir 5 skada om du inget gör.
+- **Kön, 2 kort per tur:** Dimkrake (6/6, Tung, fil 1), Signalflagga (fiendens enheter får +1 anfall) och Dimtrål (1/1, fil 3).
+- **Handen:** Äntringsgast, Kanonsalva och Däcksråtta.
+
+Däcksråttan i fil 1 kan inte nå ledaren, eftersom Dimvakten är bred och skyddar även fil 1 och 3. Tre rimliga drag finns:
+
+| Drag | Mana | Vad som händer |
+|---|---|---|
+| A. Försvar | Kanonsalva och Däcksråtta, 3 | Harpuneraren dör och ledaren tar 2 skada genom den öppnade filen. Nya Däcksråttan blockerar Dimvakten, så hjälten tar ingen skada. Dimkraken landar nästa fiendetur. |
+| B. Kapa det tunga | Kapa Dimkraken, 4 | Kraken landar aldrig och blir ditt byte. Hjälten tar 5 skada och har 31 liv kvar. |
+| C. Blanda | Kanonsalva och Kapa Signalflaggan, 4 | Harpuneraren dör, ledaren tar 2 skada och fiendens extra anfall uteblir. Hjälten tar 2 skada, och Kraken landar ändå. |
+
+Inget drag är rätt i alla lägen. Med 36 liv och långt kvar i runnen är B ofta bäst; med 15 liv är A det. Väljer du B och vinner kan du behålla Dimkraken, som är starkare än nästan allt i startleken.
+
+### Klasser, nyckelord och exempelkort
+
+Varje klass ändrar hur Kapa fungerar, så twisten känns ny med varje klass utan nya grundregler. Demon har två klasser och 1.0 fyra.
+
+| Klass | Spelstil | Så ändrar klassen Kapa | Kommer i |
+|---|---|---|---|
+| Kaparen | Tempo: anfaller ledaren genom öppna filer | Kapade enheter får Snabb | Demo |
+| Siaren | Kontroll: vinner genom att tömma kön | Väljer fritt bland de tre synliga korten, inte bara det främsta | Demo |
+| Smeden | Få enheter som byggs starka | Kan smälta in ett kapat kort i en egen enhet, som får kortets anfall och liv | 1.0 |
+| Ritualisten | Offrar egna enheter för kraft | Kan betala Kapa med en egen enhet i stället för mana | 1.0 |
+
+Startleken har 12 kort: åtta enkla grundkort och fyra klasskort som visar klassens idé. Demon behöver ungefär 2 × 50 klasskort, 30 neutrala kort och 50 fiendekort, totalt cirka 180. Fiendekorten räknas med eftersom de också är belöningar.
+
+Korten har två typer i demon: enheter, som står kvar på brädet, och order, som verkar en gång. Nyckelorden har egna namn och undviker Hearthstones varumärkesord.
+
+| Nyckelord | Vad det gör |
+|---|---|
+| Snabb | Kan anfalla samma tur som enheten spelas. |
+| Bred | Skyddar även grannfilerna. Anfall som annars skulle gå förbi där träffar den här enheten. |
+| Sköld | Första skadan enheten får uteblir. |
+| Inträde | Effekt när kortet spelas. |
+| Arv | Effekt när enheten dör. |
+| Äntra | Effekt när enheten skadar fiendens ledare. |
+| Granne | Effekt så länge en egen enhet står i grannfilen. |
+| Byte | Effekt när kortet kapas. |
+| Tung | Kostar 4 mana att kapa. |
+| Låst | Kan inte kapas. |
+
+Exempelkorten nedan används i exemplet ovan. Ett kort skrivs alltid från ägarens håll, så samma kort fungerar för fienden och för dig när du har kapat det.
+
+| Kort | Klass | Mana | Typ | Anfall/liv | Text |
+|---|---|---|---|---|---|
+| Däcksråtta | Kaparen | 1 | Enhet | 1/2 | Snabb. |
+| Kanonsalva | Kaparen | 2 | Order | | 2 skada på en enhet. Är filen sedan öppen tar ledaren 2 skada. |
+| Äntringsgast | Kaparen | 3 | Enhet | 3/3 | Äntra: nästa Kapa denna strid kostar 0. |
+| Kaparkapten Vrede | Kaparen | 5 | Enhet | 4/5 | Inträde: dina kapade enheter får +1/+1. |
+| Skjut upp | Siaren | 1 | Order | | Lägg det främsta kortet i kön sist. Dra ett kort. |
+| Tidvattenläsare | Siaren | 2 | Enhet | 1/4 | Inträde: se fem kort i kön denna tur. |
+| Spegelbild | Siaren | 4 | Order | | Lägg en kopia av det främsta kortet i kön i din hand. Kopian kostar 2 mindre. |
+| Hamnvakt | Neutral | 3 | Enhet | 2/5 | Bred. |
+| Dimvakt | Fiende | 2 | Enhet | 2/3 | Bred. Byte: få 1 mana. |
+| Harpunerare | Fiende | 2 | Enhet | 3/1 | |
+| Signalflagga | Fiende | 2 | Order | | Dina enheter på brädet får +1 anfall. |
+| Dimkrake | Fiende | 6 | Enhet | 6/6 | Tung. Inträde: 2 skada på enheten mittemot. |
+| Fyrljus | Boss | | Order | | Låst. Markera en fil; nästa tur tar det som står där 5 skada. |
+
+### Fiender och bossar
+
+Fienden är ett synligt maskineri: en ledare med liv, en öppen kö och en förmåga med nedräkning. Svårare fiender får fler kort, fler regler och fler låsta kort, aldrig en smartare AI.
+
+| Typ | Ledarens liv | Kö | Kort per tur | Särdrag |
+|---|---|---|---|---|
+| Vanlig strid | 12–20 | 6–8 kort i två band | 1–2 | En ledarförmåga med nedräkning |
+| Elitstrid | 25–30 | 9–11 kort i tre band | 2 | En regel som böjer striden, till exempel att nya fiendeenheter har Sköld |
+| Boss | 45–60 | 12–14 kort, fylls på i fas 2 | 2 | Två faser, flera låsta kort och en bossförmåga som varnar en tur i förväg |
+
+Kön blandas inom sina band: tidiga kort först och starkare kort längre bak. Ordningen varierar alltså mellan försök, men kurvan i striden är densamma.
+
+**Exempel på vanlig strid, Dimpatrullen (akt 1).** Ledaren har 14 liv och kön sju kort. De fyra tidiga är två Dimvakter, en Dimtrål och en Harpunerare; de tre sena är Dimkrake, Signalflagga och Dimtrål. Ledarförmågan ställer var tredje tur en Dimtrål i första lediga fil.
+
+**Exempel på boss, Fyrvaktaren (akt 1).** Fyrvaktaren har 50 liv och en kö på 12 kort. Var tredje tur spelar den det låsta kortet Fyrljus, som markerar en fil inför nästa tur. Du hinner flytta undan eller offra en enhet. Vid 25 liv börjar fas 2: sex nya kort blandas in, två av dem låsta, och Fyrljus markerar två filer. Eftersom kön fylls på måste bossen besegras genom att dess liv når noll.
+
+Demon behöver tre fiendefraktioner med 15–20 kort var. Varje akt blandar två av dem, och kartan visar vilken som väntar vid varje strid. En run möter bara en av aktens två eller tre bossar, vilket ger 6–9 bossar totalt.
+
+### Run-struktur och belöningar
+
+En run är tre akter på 8–10 minuter var, och varje akt har fyra steg:
+
+1. **Strid.**
+2. **Välj en:** händelse eller hamn.
+3. **Välj en:** vanlig strid eller elitstrid.
+4. **Boss.** Efter varje boss läker hjälten 15 liv och väljer en sällsynt relik.
+
+Det ger tre strider per akt och nio per run. Efter runnen, vid seger eller förlust, kommer nya kort i loggboken, upplåsningar och nästa stormnivå. Kartan visar fiendens fraktion vid varje strid, och en avslutad akt är en naturlig paus.
+
+| Efter | Belöning |
+|---|---|
+| Vanlig strid | Välj 1 av 3 klasskort eller hoppa över, behåll högst ett byte och få 15–25 dukater |
+| Elitstrid | Som vanlig strid, plus 1 av 2 reliker och 35–45 dukater |
+| Boss | 1 av 3 sällsynta reliker, 15 liv tillbaka och 60 dukater |
+| Händelse | Ett val med pris och vinst, till exempel 6 liv mot ett sällsynt kort |
+| Hamn | Köp kort för 40–90 dukater eller en relik för 120–180, ta bort ett kort för 60, eller vila och läk 12 liv |
+
+Reliker böjer reglerna resten av runnen. Några exempel:
+
+- **Änterhake:** första kapningen varje strid kostar 0.
+- **Kikare:** du ser fyra kort i kön i stället för tre.
+- **Tjuvhandske:** kapade enheter får +1/+1.
+- **Saltad skorpa:** läk 3 liv efter varje vunnen strid.
+- **Barlast, från boss:** +1 mana varje tur, men du kan inte kapa första turen.
+
+### Meta-progression och omspelbarhet
+
+Omspelningsvärdet kommer från variation och nya val, aldrig från permanent styrka. Varje run blir olika genom fyra lager: klassen, vilka fraktioner kartan blandar, vilka byten du tar och vilka reliker du hittar.
+
+- **Loggboken:** en samling av alla fiendekort du någon gång har kapat. Varje nytt kort i loggboken kan sedan dyka upp som belöning, så samlandet ger fler val men aldrig mer styrka.
+- **Klasser låses upp genom spel:** Siaren efter första vunna bossen eller tredje runnen, det som kommer först.
+- **Stormnivåer:** första vinsten låser upp nivå 1. Varje nivå lägger till en regel, till exempel att ledarna får 3 liv extra eller att kön spelar ett extra kort första turen. Demon har 10 nivåer och 1.0 har 20.
+- **Statistik och genväg:** vinster per klass och nivå, och ett val i inställningarna som låser upp allt direkt.
+- **Senare:** en daglig run med samma frö för alla och en topplista. Underlaget visar inte att dagliga utmaningar ger intäkter, så de kan vänta till efter 1.0.
+
+### Så testas förslaget
+
+Kapa prövas på papper i fas 1 och som gråbox i fas 2, sida vid sida med två alternativa twistar, innan grafik och innehåll byggs. Pappersprototypen behöver 40 kort för Kaparen, två fiendelekar och Fyrvaktaren; kön läggs ut med riktiga kort och pilarna med markörer.
+
+| Mått | Mål | Varför |
+|---|---|---|
+| Stridens längd i gråboxen | Median under 4 minuter | Grinden efter fas 2 |
+| Runnens längd | Under 30 minuter | Grinden efter fas 2 |
+| Vinnande byggen | Minst tre olika | Grinden efter fas 2 |
+| Kapa används | I ungefär hälften av turerna, inte i alla (vår bedömning) | Visar att valet är verkligt och inte självklart |
+| Byten som behålls | I minst hälften av vunna strider (vår bedömning) | Visar att bytena bär byggstyrningen |
+| Twisten i en mening | Testare förklarar spelet utan hjälp | Grinden efter fas 1 |
+| Spela igen | Fem utomstående testare vill spela igen | Grinden efter fas 1 |
+
+Två alternativ ur kärndesignens lista testas mot Kapa:
+
+- **Följet stannar kvar:** dina enheter står kvar på brädet mellan striderna och tar skada på vägen. Det löser döda första turer bäst, men en dålig strid kan förstöra hela runnen, som i Nowhere Prophet.
+- **Planera och lös:** båda sidor lägger sina drag och turen löses sedan automatiskt, som i en autobattler. Det passar korta mobilpass men ger mindre av känslan att själv välja anfall.
+
+Om Kapa missar grindarna och ett alternativ klarar dem byts twisten före fas 3. Filerna, den öppna kön och run-strukturen kan behållas med alla tre.
+
+## 7. Innehållsmängd
 
 **Lansera smalt men djupt: två klasser och 150–180 kort räcker för en offentlig demo eller early access om varje kort har en egen roll, medan 1.0 behöver ungefär 250–350 kort och tre till fyra klasser.**
 
@@ -214,7 +456,7 @@ Fyra principer styr hur mycket som behövs.
 - **Varje kort ska ha en egen roll.** Mega Crit följer hur ofta ett kort väljs när det erbjuds och hur ofta det finns i vinnande lekar ([Game Developer](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deckbuilder)). För Slay the Spire 2 övervägdes 100–200 kortidéer per karaktär för att få fram omkring 60 ([PC Gamer](https://www.pcgamer.com/games/card-games/its-kind-of-like-youre-a-butcher-hundreds-of-slay-the-spire-2-card-ideas-were-cut-during-development-in-an-incredibly-destructive-process)). Räkna med att stryka mer än du behåller.
 - **Återanvänd.** I ett spel med varelser på brädet kan fiendens varelser hämtas ur spelarens kortpool, vilket ungefär halverar illustrationsbehovet (vår bedömning).
 
-## 7. Grafik, ljud och UX för mobil
+## 8. Grafik, ljud och UX för mobil
 
 **"Mobilgrafik" betyder läsbarhet och respons, inte dyr illustration: bestäm skärmorientering först, bygg för tryckytor på 44 punkter och lägg pengarna på gränssnitt och återkoppling i stället för animerade figurer.**
 
@@ -252,7 +494,7 @@ Nästan alla priser kommer från leverantörer med eget intresse och är inte av
 - **Prestanda:** håll appen under ungefär 200 MB, leverera kortbilder i cirka 512 pixlar, sikta på 60 bilder per sekund med ett sparläge på 30. Värme och batteri är återkommande klagomål mot Balatro och Wildfrost på mobil.
 - **Språk:** förenklad kinesiska är ungefär lika stort som engelska bland Steams användare (33,7 % mot 33,5 % år 2024, [uhiyama-lab](https://uhiyama-lab.com/en/blog/gamedev/steam-game-localization-language/)). Bygg kortmallar som tål långa strängar och CJK-tecken från början.
 
-## 8. Teknik
+## 9. Teknik
 
 **Välj Godot 4.8 med GDScript och lägg reglerna i en deterministisk kärna utan gränssnitt; det är arkitekturen, mer än motorn, som avgör om spelet går att balansera, spara och porta.**
 
@@ -283,7 +525,7 @@ Google kräver API-nivå 36 sedan 31 augusti 2026 och stöd för 16 KB minnessid
 
 AI-kodverktyg går inte att budgetera som tidsvinst. METR:s kontrollerade studie fann att erfarna utvecklare blev 19 % långsammare med verktygen från början av 2025 samtidigt som de trodde sig vara 20 % snabbare ([arXiv](https://arxiv.org/pdf/2507.09089)). METR kallade i februari 2026 resultatet föråldrat och bedömde att vinster är troliga men omätta. Inget kommersiellt kortspel som till största delen byggts med AI är dokumenterat.
 
-## 9. Team, tid och budget
+## 10. Team, tid och budget
 
 **Arbetstid är budgeten: räkna med 2–4 personår för en soloutvecklare och 4–12 personår för ett litet team, och behandla alla totalsummor som vår modell eftersom inget jämförbart spel har en offentlig budget.**
 
@@ -309,7 +551,7 @@ B = belagt i källor. M = vår modell. Planeringssiffran 70 000–80 000 kronor 
 | Största kostnadsdrivare | Egen tid; kort- och UI-grafik; antal språk | Personer × månader; längden på early access; portar | Personer × månader; allt som liknar flerspelarläge eller live-drift |
 | Typisk finansiering i analogierna (B) | Sparpengar och anställning; förlag sent | Sparpengar, förlagsförskott, crowdfunding | Förlag eller investerare |
 
-De externa utläggen består av illustration, UI, effekter, ljud, musik, trailer, varumärke, testning och lokalisering enligt prislistan i avsnitt 7. Lokalisering kostar 0,10–0,18 USD per ord ([Voxbooster](https://voxbooster.com/blog/game-localization-statistics-2026)); med 10 000–30 000 ord och 5–10 språk blir det 5 000–54 000 USD. Extern testning och en genomgång mot butikskraven kostar 4 500–15 000 USD ([GameDevOutsourcing](https://www.gamedevoutsourcing.com/blog/game-qa-outsourcing-cost)). Spannet i scenario A styrs nästan helt av illustrationsnivå och antal språk.
+De externa utläggen består av illustration, UI, effekter, ljud, musik, trailer, varumärke, testning och lokalisering enligt prislistan i avsnitt 8. Lokalisering kostar 0,10–0,18 USD per ord ([Voxbooster](https://voxbooster.com/blog/game-localization-statistics-2026)); med 10 000–30 000 ord och 5–10 språk blir det 5 000–54 000 USD. Extern testning och en genomgång mot butikskraven kostar 4 500–15 000 USD ([GameDevOutsourcing](https://www.gamedevoutsourcing.com/blog/game-qa-outsourcing-cost)). Spannet i scenario A styrs nästan helt av illustrationsnivå och antal språk.
 
 **Scenario C stöds inte av genrens egna exempel som förstaprojekt.** Studiorna i den storleken är etablerade eller har tiotals miljoner dollar i ryggen, och Legends of Runeterra visar att kortspel på den kostnadsnivån kan gå back. Den vanligaste framgångsvägen i underlaget är en blandning av A och B: en eller två personer finansierar sig själva fram till en offentlig demo och tar sedan in förlag eller medarbetare för grafik, portar och språk.
 
@@ -327,7 +569,7 @@ En tumregel i underlaget är att 1 000 Steam-recensioner motsvarar omkring 150 0
 - **Crowdfunding och plattformsavtal:** digitala deckbuilders drar typiskt in några tusen till omkring 70 000 USD på Kickstarter ([ICO Partners](https://medium.com/icopartners/kickstarter-and-video-games-in-2025-90f15c2fd7bd)); Backpack Heros 223 000 USD är undantaget. Apple Arcade, Netflix och Game Pass är i praktiken stängda för okända utvecklare. Räkna med noll därifrån.
 - **Bolagsform:** aktiebolag kräver 25 000 kronor i aktiekapital. Butikerna behandlas som utländsk företagskund, så ingen svensk moms faktureras på butiksförsäljning enligt svenska redovisningskällor; någon aktuell sida från Skatteverket hämtades inte.
 
-## 10. Affärsmodell och monetisering
+## 11. Affärsmodell och monetisering
 
 **Sälj spelet en gång: premium på Steam och gratis nedladdning med en enda upplåsning (eller ren premium) på mobil, med betald expansion senare; free-to-play kräver live-drift och annonsköp som ett litet team inte kan bära.**
 
@@ -346,7 +588,7 @@ En tumregel i underlaget är att 1 000 Steam-recensioner motsvarar omkring 150 0
 
 **Expansioner.** Monster Train 2:s DLC för 9,99 USD nådde över 21 % köpandel och CloverPits omkring 8 %; normalfallet är låga ensiffriga procent ([Alinea](https://alineaanalytics.substack.com/p/steam-dlc-data-high-attach-rates)). En expansion vid månad 6–12 till ungefär halva grundpriset är mönstret. Spelare förväntar sig inte att ett köp gäller på båda plattformarna, men de efterfrågar ofta gemensamma sparfiler. Balatros skapare avstår helt från mikrotransaktioner ([PC Gamer](https://www.pcgamer.com/games/card-games/balatro-doesnt-have-microtransactions-for-a-very-good-reason-it-makes-me-want-to-put-my-computer-in-the-dishwasher-and-set-it-to-pots-and-pans-localthunk-says)).
 
-## 11. Lansering, marknadsföring och community
+## 12. Lansering, marknadsföring och community
 
 **Gå via Steam först, eftersom demo, festivaler och wishlists är gratis upptäcktskanaler som mobilbutikerna saknar, men designa för telefon från dag ett och släpp mobilversionen tätt inpå.**
 
@@ -373,7 +615,7 @@ Förlag vill se en vertical slice och bevisad dragkraft. Specialister på mobilp
 
 Balansändringar är en communityfråga. Slay the Spire 2 fick över 9 000 negativa recensioner på ett dygn för en nerf som bara fanns i betagrenen ([PC Gamer](https://pcgamer.com/games/roguelike/slay-the-spire-2-players-leave-over-9-000-negative-steam-reviews-in-one-day-over-a-card-nerf-that-hasnt-even-gone-live-yet-but-chinas-steam-restrictions-might-bear-some-of-the-blame)). Långsamma men rejäla uppdateringar accepteras; Balatros stora uppdatering sköts till 2026 utan större protester.
 
-## 12. Risker och vanliga misstag
+## 13. Risker och vanliga misstag
 
 **De största riskerna är konceptuella och kommersiella, inte tekniska: ett spel som upplevs som "Hearthstone, fast ensam", runs som är för långa och en lansering utan publik.**
 
@@ -383,7 +625,7 @@ Balansändringar är en communityfråga. Slay the Spire 2 fick över 9 000 negat
 | För långa strider och runs | Nowhere Prophet; Roguebook "3–4 gånger så långt" | Mät stridstid från första prototypen; tak på 30–45 minuter per run |
 | Orättvis slump och fel svårighet vid släpp | Wildfrost ca 60 % vid släpp | Synlig information, skyddsräcken, valbar svårighet, telemetri |
 | Innehållet tar slut | 10 källor om upprepning | Pool 3–6 gånger en run; prioritera fiender och händelser |
-| Projektet sväller i tid | Solo-projekt på 4–5 år; LocalThunk beskriver crunch och ohälsa ([GamesRadar](https://gamesradar.com/games/roguelike/i-was-in-super-crunch-mode-balatro-creator-opens-up-on-the-toll-the-stress-of-indie-development-took-on-his-physical-and-mental-health)) | Fasgrindarna i avsnitt 13; smal lansering |
+| Projektet sväller i tid | Solo-projekt på 4–5 år; LocalThunk beskriver crunch och ohälsa ([GamesRadar](https://gamesradar.com/games/roguelike/i-was-in-super-crunch-mode-balatro-creator-opens-up-on-the-toll-the-stress-of-indie-development-took-on-his-physical-and-mental-health)) | Fasgrindarna i avsnitt 14; smal lansering |
 | Lansering utan publik | Median 806 wishlists i Next Fest | Butikssida och demo tidigt; festival först när publiken finns |
 | Mobilporten skadar betyget | Sparförlust, liten text, värme i recensioner | Telefon först i designen; test där appen dödas mitt i strid |
 | Valutor eller köpt styrka | Pirates Outlaws: "premiumspel men pay to win" | En upplåsning, inga valutor |
@@ -405,7 +647,7 @@ Ett särskilt misstag är att läsa genrens toppsiffror som en prognos. En förl
 - Ingen direkt genomsökning av App Store och Google Play efter befintliga Hearthstone-lika roguelites, inklusive kinesiska titlar.
 - Ingen tråd efterfrågar ordagrant "Slay the Spire med Hearthstone-strid på mobil"; efterfrågan på just den produkten är en slutsats.
 
-## 13. Blueprint: fasplan, milstolpar och beslutspunkter
+## 14. Blueprint: fasplan, milstolpar och beslutspunkter
 
 **Bygg i sju faser där varje fas ska besvara en fråga, och byt riktning eller sluta när svaret är nej.**
 
@@ -428,7 +670,7 @@ Längderna gäller en till tre personer och summerar till ungefär 2–3,5 år f
 3. **I fas 5: early access eller direkt 1.0.** Early access passar om kärnan är klar men innehållet tunt; Slay the Spire och Peglin gick den vägen, och Slay the Spire 2 planerar ett till två år i early access ([PC Gamer](https://www.pcgamer.com/games/roguelike/slay-the-spire-2-early-access-features)).
 4. **Före fas 6: egen mobilutgivning eller partner.** Egen utgivning behåller hela intäkten; en portspecialist tar omkring hälften men bär arbete och butikskontakter.
 
-## 14. Källor
+## 15. Källor
 
 **Här är de viktigaste källorna per ämne; övriga är länkade i löptexten.**
 
