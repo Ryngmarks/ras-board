@@ -296,11 +296,11 @@ Däcksråttan i fil 1 kan inte nå ledaren, eftersom Dimvakten är bred och skyd
 
 | Drag | Mana | Vad som händer |
 |---|---|---|
-| A. Försvar | Kanonsalva och Däcksråtta, 3 | Harpuneraren dör och ledaren tar 2 skada genom den öppnade filen. Nya Däcksråttan blockerar Dimvakten, så hjälten tar ingen skada. Dimkraken landar nästa fiendetur. |
-| B. Kapa det tunga | Kapa Dimkraken, 4 | Kraken landar aldrig och blir ditt byte. Hjälten tar 5 skada och har 31 liv kvar. |
-| C. Blanda | Kanonsalva och Kapa Signalflaggan, 4 | Harpuneraren dör, ledaren tar 2 skada och fiendens extra anfall uteblir. Hjälten tar 2 skada, och Kraken landar ändå. |
+| A. Försvar | Kanonsalva och Däcksråtta, 3 | Harpuneraren dör och ledaren tar 2 skada genom den öppnade filen. Nya Däcksråttan i fil 2 stoppar Dimvakten men dör, så hjälten tar ingen skada. Dimkraken landar i fiendens tur och dödar första Däcksråttan. |
+| B. Kapa det tunga | Kapa Dimkraken och flytta Däcksråttan, 4 | Kraken landar aldrig och blir ditt byte. Däcksråttan flyttas till fil 2 och stoppar Dimvakten men dör. Hjälten tar 3 skada från Harpuneraren och har 33 liv kvar. |
+| C. Bygg brädet | Äntringsgast i fil 2 och Däcksråtta i fil 4, 4 | Dimvakten dör mot Äntringsgasten, som överlever med 1 liv. Harpuneraren och nya Däcksråttan dödar varandra. Hjälten tar ingen skada, men Kraken landar ändå och dödar första Däcksråttan. |
 
-Inget drag är rätt i alla lägen. Med 36 liv och långt kvar i runnen är B ofta bäst; med 15 liv är A det. Väljer du B och vinner kan du behålla Dimkraken, som är starkare än nästan allt i startleken.
+Inget drag är rätt i alla lägen. Med 36 liv och långt kvar i runnen är B ofta bäst; med 15 liv är A eller C det. Väljer du B och vinner kan du behålla Dimkraken, som är starkare än nästan allt i startleken.
 
 ### Klasser, nyckelord och exempelkort
 
